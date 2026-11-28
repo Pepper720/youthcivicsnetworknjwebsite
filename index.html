@@ -162,6 +162,7 @@
           <h3>Virtual <span class="new">New</span></h3>
           <p class="status status-go">Online on Google Meet, open to students across New Jersey</p>
           <p class="chapter-next">Dates coming soon</p>
+          <p class="chapter-note">Registration required</p>
           <div class="chapter-links">
           <!-- data-prefill must match the form's answer option exactly -->
             <a class="chapter-link" data-chapter="Virtual" data-prefill="(NEW!): Virtual" href="#">Get <span class="m-hide">session </span>updates →</a>
@@ -408,7 +409,9 @@
      and the "Next class" line on that chapter's card) by the words in
      CHAPTER_MATCH appearing in the event's title or location. A title
      starting with a chapter name and a colon ("Chatham: Module 2") works too.
-     Online events with a Google Meet link show "Join on Google Meet".
+     Online classes never show their Google Meet link here: they show
+     "Register to join", linking to the sign-up form (LINKS.register in
+     site.js), which emails the Meet link to registered families.
      ------------------------------------------------------------------ */
   const CALENDAR_ID = "d98ef907b066608b09fb4033afd51937bbfe2a3187cd6f5dd4a90e988fcc77f5@group.calendar.google.com";
   const CALENDAR_API_KEY = "AIzaSyDAtLO85M965_TOrJoGvgLNtgIAP9vTZVk";
@@ -492,6 +495,9 @@
         details: EVENT_LINKS[chapter + " " + day] || firstUrl(e.description),
       };
     });
+    // Online classes: the Meet link is only emailed to registered families, never shown on the site.
+    const isOnline = (e) => !!e.meet || e.chapter === "Virtual";
+    const registerLink = () => (window.YCN && window.YCN.linkFor ? window.YCN.linkFor("register") : "#chapters");
     const timeText = (e) => e.allDay ? "All day"
       : fmt({ hour: "numeric", minute: "2-digit" }, e.start) + (e.end ? " – " + fmt({ hour: "numeric", minute: "2-digit" }, e.end) : "");
 
@@ -500,8 +506,8 @@
       list.innerHTML = shown.map((e) => {
         const time = timeText(e);
         // Online classes link to Google Meet; in-person classes link to the address on Google Maps.
-        const loc = e.meet
-          ? `<a class="cal-loc" href="${esc(e.meet)}">Join on Google Meet</a>`
+        const loc = isOnline(e)
+          ? `<a class="cal-loc" href="${esc(registerLink())}">Register to join</a>`
           : e.location
             ? `<a class="cal-loc" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.location)}">${esc(e.location)}</a>`
             : "";
@@ -554,7 +560,7 @@
           links.prepend(a);
         };
         if (next.details) add(next.details, "Event details →", "chapter-details");
-        if (next.meet) add(next.meet, "Join on Google Meet →", "chapter-meet");
+        if (isOnline(next)) add(registerLink(), "Register to join →", "chapter-register");
       });
     }
   })();
