@@ -114,76 +114,61 @@
     <div class="wrap">
       <p class="kicker">Find a chapter</p>
       <h2>Chapters across New Jersey</h2>
-      <p class="section-lede">Each chapter is run by a Local Chapter Leader (LCL), a high schooler from that community, and meets once a month. <span class="m-hide">Upcoming class dates below come straight from our calendar. </span>Sign up under your chapter to hear about new dates.</p>
-      <div class="chapters">
-        <article class="chapter" data-card="Flagship">
+      <p class="section-lede">Each chapter is run by a Local Chapter Leader (LCL), a high schooler from that community, and meets once a month. <span class="m-hide">Upcoming class dates below come straight from our calendar. </span>Get updates to hear about new dates.</p>
+      <!-- Chapter cards. Chapters with a class on the calendar show as cards (soonest first);
+           the rest are listed in one "Also coming soon" line. Both update from the calendar. -->
+      <div class="chapters" id="chapter-grid">
+        <article class="chapter" data-card="Flagship" data-venue="Summit Area YMCA">
           <h3>Flagship</h3>
-          <p class="status status-go">Classes at the Summit Area YMCA</p>
-          <p class="chapter-serves">Serving Berkeley Heights, Gillette, Millburn, New Providence, Short Hills, Springfield, Stirling and Summit</p>
+          <p class="chapter-venue">Summit Area YMCA</p>
+          <details class="chapter-towns"><summary>Serving 8 nearby towns</summary><p>Berkeley Heights, Gillette, Millburn, New Providence, Short Hills, Springfield, Stirling and Summit</p></details>
           <p class="chapter-next">Dates coming soon</p>
-          <div class="chapter-links">
-            <!-- data-prefill must match the session-updates form's answer option exactly -->
-            <a class="chapter-link" data-chapter="Flagship" data-prefill="New Providence" href="#">Get <span class="m-hide">session </span>updates →</a>
-          </div>
+          <div class="chapter-links"></div>
         </article>
-        <article class="chapter" data-card="Chatham">
+        <article class="chapter" data-card="Chatham" data-venue="Library of the Chathams">
           <h3>Chatham</h3>
-          <p class="status status-go">Classes at the Library of the Chathams</p>
+          <p class="chapter-venue">Library of the Chathams</p>
           <p class="chapter-next">Dates coming soon</p>
           <p class="chapter-note">No Registration Needed!</p>
-          <div class="chapter-links">
-            <a class="chapter-link" data-chapter="Chatham" href="#">Get <span class="m-hide">session </span>updates →</a>
-          </div>
+          <div class="chapter-links"></div>
         </article>
-        <article class="chapter" data-card="Ridgewood">
-          <h3>Ridgewood</h3>
-          <p class="status">In planning</p>
-          <p class="chapter-next">Dates coming soon</p>
-          <div class="chapter-links">
-            <a class="chapter-link" data-chapter="Ridgewood" href="#">Get <span class="m-hide">session </span>updates →</a>
-          </div>
-        </article>
-        <article class="chapter" data-card="Bridgeton">
-          <h3>Bridgeton <span>South Jersey</span></h3>
-          <p class="status status-go">Classes at Bridgeton Free Public Library</p>
+        <article class="chapter" data-card="Bridgeton" data-venue="Bridgeton Free Public Library, South Jersey">
+          <h3>Bridgeton</h3>
+          <p class="chapter-venue">Bridgeton Free Public Library · South Jersey</p>
           <p class="chapter-next">Dates coming soon</p>
           <p class="chapter-note">No Registration Needed!</p>
-          <div class="chapter-links">
-            <a class="chapter-link" data-chapter="Bridgeton" href="#">Get <span class="m-hide">session </span>updates →</a>
-          </div>
+          <div class="chapter-links"></div>
         </article>
-        <article class="chapter" data-card="Montgomery">
-          <h3>Montgomery</h3>
-          <p class="status status-go">Classes at Somerset County Library – Montgomery</p>
-          <p class="chapter-next">Dates coming soon</p>
-          <div class="chapter-links">
-            <a class="chapter-link" data-chapter="Montgomery" href="#">Get <span class="m-hide">session </span>updates →</a>
-          </div>
-        </article>
-        <article class="chapter" data-card="Westfield">
+        <article class="chapter" data-card="Westfield" data-venue="Westfield Memorial Library">
           <h3>Westfield</h3>
-          <p class="status status-go">Classes at Westfield Memorial Library</p>
+          <p class="chapter-venue">Westfield Memorial Library</p>
           <p class="chapter-next">Dates coming soon</p>
-          <div class="chapter-links">
-            <a class="chapter-link" data-chapter="Westfield" href="#">Get <span class="m-hide">session </span>updates →</a>
-          </div>
+          <div class="chapter-links"></div>
         </article>
-        <article class="chapter" data-card="Virtual">
+        <article class="chapter" data-card="Montgomery" data-venue="Somerset County Library – Montgomery">
+          <h3>Montgomery</h3>
+          <p class="chapter-venue">Somerset County Library – Montgomery</p>
+          <p class="chapter-next">Dates coming soon</p>
+          <div class="chapter-links"></div>
+        </article>
+        <article class="chapter" data-card="Ridgewood" data-venue="">
+          <h3>Ridgewood</h3>
+          <p class="chapter-venue">Venue in planning</p>
+          <p class="chapter-next">Dates coming soon</p>
+          <div class="chapter-links"></div>
+        </article>
+        <article class="chapter" data-card="Virtual" data-venue="Online on Google Meet, open across NJ">
           <h3>Virtual <span class="new">New</span></h3>
-          <p class="status status-go">Online on Google Meet, open to students across New Jersey</p>
+          <p class="chapter-venue">Online on Google Meet, open across NJ</p>
           <p class="chapter-next">Dates coming soon</p>
           <p class="chapter-note">Registration required</p>
-          <div class="chapter-links">
-          <!-- data-prefill must match the form's answer option exactly -->
-            <a class="chapter-link" data-chapter="Virtual" data-prefill="(NEW!): Virtual" href="#">Get <span class="m-hide">session </span>updates →</a>
-          </div>
+          <div class="chapter-links"></div>
         </article>
-        <article class="chapter chapter-new">
-          <h3>Your town?</h3>
-          <p class="leaders">No chapter near you yet?</p>
-          <p class="status">There's no cap on new chapters.</p>
-          <a class="chapter-link" href="#join">Start one →</a>
-        </article>
+      </div>
+      <div class="chapters-soon" id="chapters-soon" hidden></div>
+      <div class="chapters-foot">
+        <a class="btn btn-light" data-link="updates" href="#">Get updates for your chapter</a>
+        <p>No chapter near you? <a href="#join">Start one →</a></p>
       </div>
     </div>
   </section>
@@ -509,6 +494,11 @@
     // Online classes: the Meet link is only emailed to registered families, never shown on the site.
     const isOnline = (e) => !!e.meet || e.chapter === "Virtual";
     const registerLink = () => (window.YCN && window.YCN.linkFor ? window.YCN.linkFor("register") : "#chapters");
+    const shortTime = (e) => {
+      if (e.allDay || !e.end) return timeText(e);
+      const f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" });
+      return f.formatRange ? f.formatRange(e.start, e.end) : timeText(e);
+    };
     const timeText = (e) => e.allDay ? "All day"
       : fmt({ hour: "numeric", minute: "2-digit" }, e.start) + (e.end ? " – " + fmt({ hour: "numeric", minute: "2-digit" }, e.end) : "");
 
@@ -554,25 +544,50 @@
     render("");
     updateChapterCards();
 
-    /* Each chapter card shows its next class, plus Event details / Google Meet links. */
+    /* Chapters with a class on the calendar stay as cards, soonest first, with their
+       next class and any Event details / Register links. The rest go into one
+       "Also coming soon" line. If the calendar can't load, every card stays as is. */
     function updateChapterCards() {
-      document.querySelectorAll(".chapter[data-card]").forEach((card) => {
+      const grid = document.getElementById("chapter-grid");
+      const soonLine = document.getElementById("chapters-soon");
+      const cards = [...grid.querySelectorAll(".chapter[data-card]")];
+      const dated = [], waiting = [];
+      cards.forEach((card) => {
         const next = events.find((e) => e.chapter === card.dataset.card);
-        if (!next) return;   // keeps "Dates coming soon"
+        if (next) dated.push({ card, next }); else waiting.push(card);
+      });
+      if (!dated.length) return;   // nothing scheduled yet: leave all cards showing "Dates coming soon"
+
+      dated.sort((a, b) => a.next.start - b.next.start).forEach(({ card, next }) => {
         const line = card.querySelector(".chapter-next");
         line.textContent = "";
         line.classList.add("has-date");
-        line.append(document.createTextNode("Next class: "),
+        line.append(
+          Object.assign(document.createElement("span"), { className: "chapter-next-label", textContent: "Next class" }),
           Object.assign(document.createElement("strong"), { textContent: fmt({ weekday: "short", month: "short", day: "numeric" }, next.start) }),
-          document.createTextNode(", " + timeText(next)));
+          document.createTextNode(" · " + shortTime(next)));
         const links = card.querySelector(".chapter-links");
-        const add = (href, text, cls) => {
-          const a = Object.assign(document.createElement("a"), { href, textContent: text, className: "chapter-link " + cls });
-          links.prepend(a);
-        };
-        if (next.details) add(next.details, "Event details →", "chapter-details");
-        if (isOnline(next)) add(registerLink(), "Register to join →", "chapter-register");
+        const add = (href, text) => links.append(Object.assign(document.createElement("a"), { href, textContent: text, className: "chapter-link" }));
+        if (isOnline(next)) add(registerLink(), "Register to join →");
+        if (next.details) add(next.details, "Event details →");
+        grid.append(card);   // re-orders the cards by date
       });
+
+      waiting.forEach((card) => { card.hidden = true; });
+      if (waiting.length) {
+        const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text != null ? { textContent: text } : {});
+        const list = el("ul");
+        waiting.forEach((card) => {
+          const li = el("li");
+          li.append(el("strong", null, card.querySelector("h3").firstChild.textContent.trim()),
+                    document.createTextNode(" · " + (card.dataset.venue || "venue in planning")));
+          const towns = card.querySelector(".chapter-towns p");
+          if (towns) li.append(el("span", "chapters-soon-towns", "Serving " + towns.textContent));
+          list.append(li);
+        });
+        soonLine.replaceChildren(el("p", "chapters-soon-label", "Also coming soon"), list);
+        soonLine.hidden = false;
+      }
     }
   })();
 </script>
