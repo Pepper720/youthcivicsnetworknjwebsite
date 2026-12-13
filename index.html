@@ -502,8 +502,15 @@
     const timeText = (e) => e.allDay ? "All day"
       : fmt({ hour: "numeric", minute: "2-digit" }, e.start) + (e.end ? " – " + fmt({ hour: "numeric", minute: "2-digit" }, e.end) : "");
 
-    function render(chapter) {
-      const shown = events.filter((e) => !chapter || e.chapter === chapter).slice(0, CALENDAR_MAX);
+    // Only each place's next class: once it passes, that place's next module shows up.
+    function render() {
+      const seen = new Set();
+      const shown = events.filter((e) => {
+        const key = e.chapter || e.location || e.title;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      }).slice(0, CALENDAR_MAX);
       list.innerHTML = shown.map((e) => {
         const time = timeText(e);
         // Online classes link to Google Meet; in-person classes link to the address on Google Maps.
@@ -529,19 +536,8 @@
       }).join("");
     }
 
-    const chapters = [...new Set(events.map((e) => e.chapter).filter(Boolean))].sort();
-    if (chapters.length > 1) {
-      filters.innerHTML = ['<button type="button" class="cal-chip" aria-pressed="true" data-ch="">All chapters</button>']
-        .concat(chapters.map((c) => `<button type="button" class="cal-chip" aria-pressed="false" data-ch="${esc(c)}">${esc(c)}</button>`)).join("");
-      filters.hidden = false;
-      filters.addEventListener("click", (ev) => {
-        const b = ev.target.closest(".cal-chip"); if (!b) return;
-        filters.querySelectorAll(".cal-chip").forEach((x) => x.setAttribute("aria-pressed", x === b));
-        render(b.dataset.ch);
-      });
-    }
     empty.hidden = true;
-    render("");
+    render();
     updateChapterCards();
 
     /* Chapters with a class on the calendar stay as cards, soonest first, with their
