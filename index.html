@@ -115,8 +115,9 @@
       <p class="kicker">Find a chapter</p>
       <h2>Chapters across New Jersey</h2>
       <p class="section-lede">Each chapter is run by a Local Chapter Leader (LCL), a high schooler from that community, and meets once a month. <span class="m-hide">Upcoming class dates below come straight from our calendar. </span>Get updates to hear about new dates.</p>
-      <!-- Chapter cards. Chapters with a class on the calendar show as cards (soonest first);
-           the rest are listed in one "Also coming soon" line. Both update from the calendar. -->
+      <!-- Chapter cards in an auto-scrolling strip that loops forever (soonest class first).
+           Pauses on hover, touch or keyboard focus, and with the Pause button. -->
+      <div class="chapter-strip" id="chapter-strip" role="region" aria-label="Chapters" tabindex="0">
       <div class="chapters" id="chapter-grid">
         <article class="chapter" data-card="Flagship" data-venue="Summit Area YMCA">
           <h3>Flagship</h3>
@@ -165,7 +166,11 @@
           <div class="chapter-links"></div>
         </article>
       </div>
-      <div class="chapters-soon" id="chapters-soon" hidden></div>
+      </div>
+      <div class="strip-controls">
+        <button type="button" class="strip-toggle" id="strip-toggle" aria-pressed="false" hidden>Pause</button>
+        <span class="strip-hint" id="strip-hint" hidden>Hover or tap to pause · swipe to see more</span>
+      </div>
       <div class="chapters-foot">
         <a class="btn btn-light" data-link="updates" href="#">Get updates for your chapter</a>
         <p>No chapter near you? <a href="#join">Start one →</a></p>
@@ -393,6 +398,103 @@
 <script src="site.js"></script>
 <script>
   /* ------------------------------------------------------------------
+     CHAPTER STRIP: the chapter cards scroll sideways on their own and loop
+     forever. It pauses while someone hovers, touches, drags or tabs into
+     it, or presses Pause. With "reduce motion" on, it's a still row.
+     ------------------------------------------------------------------ */
+  window.YCNStrip = (function () {
+    const strip = document.getElementById("chapter-strip");
+    const track = document.getElementById("chapter-grid");
+    const toggle = document.getElementById("strip-toggle");
+    const hint = document.getElementById("strip-hint");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const SPEED = 32;              // pixels per second
+    const RESUME_AFTER = 2500;     // ms after someone swipes or drags
+    let started = false, period = 0, pos = 0, last = null;
+    let userPaused = false, hover = false, touching = false, focused = false, lastTouch = 0;
+
+    function buildLoop() {
+      track.querySelectorAll("[data-clone]").forEach((n) => n.remove());
+      period = 0;
+      if (reduce.matches) return;
+      const originals = [...track.children];
+      if (!originals.length) return;
+      const copy = () => originals.forEach((card) => {
+        const c = card.cloneNode(true);
+        c.dataset.clone = "";
+        c.setAttribute("aria-hidden", "true");
+        c.inert = true;
+        c.querySelectorAll("a, summary, button").forEach((el) => el.setAttribute("tabindex", "-1"));
+        track.append(c);
+      });
+      copy();
+      period = track.querySelector("[data-clone]").offsetLeft - originals[0].offsetLeft;
+      while (track.scrollWidth - period < strip.clientWidth + 10) copy();   // very wide screens
+    }
+
+    function tick(now) {
+      if (last == null) last = now;
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const moving = period > 0 && !userPaused && !hover && !touching && !focused &&
+                     performance.now() - lastTouch > RESUME_AFTER && !document.hidden;
+      if (Math.abs(strip.scrollLeft - pos) > 2) pos = strip.scrollLeft;   // something else scrolled it
+      if (moving) { pos += SPEED * dt; strip.scrollLeft = pos; }
+      else pos = strip.scrollLeft;                           // follow manual swipes
+      if (period > 0 && strip.scrollLeft >= period) { strip.scrollLeft -= period; pos = strip.scrollLeft; }
+      requestAnimationFrame(tick);
+    }
+
+    // Mouse drag to scroll (touch screens already swipe natively)
+    let drag = null;
+    strip.addEventListener("pointerdown", (e) => {
+      touching = true;
+      if (e.pointerType === "mouse") drag = { x: e.clientX, left: strip.scrollLeft, moved: false };
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 4) drag.moved = true;
+      if (drag.moved) { strip.scrollLeft = drag.left - dx; strip.classList.add("is-dragging"); }
+    });
+    const release = () => { touching = false; lastTouch = performance.now(); strip.classList.remove("is-dragging"); setTimeout(() => (drag = null), 0); };
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+    strip.addEventListener("click", (e) => { if (drag && drag.moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    strip.addEventListener("mouseenter", () => (hover = true));
+    strip.addEventListener("mouseleave", () => (hover = false));
+    strip.addEventListener("focusin", () => (focused = true));
+    strip.addEventListener("focusout", () => (focused = false));
+    strip.addEventListener("wheel", () => (lastTouch = performance.now()), { passive: true });
+    strip.addEventListener("touchmove", () => (lastTouch = performance.now()), { passive: true });
+
+    toggle.addEventListener("click", () => {
+      userPaused = !userPaused;
+      toggle.textContent = userPaused ? "Play" : "Pause";
+      toggle.setAttribute("aria-pressed", String(userPaused));
+    });
+
+    function showControls() {
+      toggle.hidden = reduce.matches;
+      hint.hidden = reduce.matches;
+    }
+    reduce.addEventListener("change", () => { buildLoop(); showControls(); });
+    let resizeTimer;
+    window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(buildLoop, 200); });
+
+    return {
+      startOnce() { if (!started) this.start(); },
+      start() {
+        buildLoop();
+        showControls();
+        if (!started) { started = true; requestAnimationFrame(tick); }
+      },
+    };
+  })();
+  setTimeout(() => window.YCNStrip.startOnce(), 4000);   // fallback if the calendar is very slow
+</script>
+<script>
+  /* ------------------------------------------------------------------
      UPCOMING SESSIONS: reads a PUBLIC Google Calendar and shows the
      next events in the site's own style. Edits to the calendar show up
      the next time someone loads the page.
@@ -434,12 +536,13 @@
     const empty = document.getElementById("cal-empty");
     const filters = document.getElementById("cal-filters");
     const sub = document.getElementById("cal-subscribe");
-    if (!CALENDAR_ID || !CALENDAR_API_KEY) return;
+    const startStrip = () => window.YCNStrip && window.YCNStrip.start();
+    if (!CALENDAR_ID || !CALENDAR_API_KEY) return startStrip();
     sub.href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(CALENDAR_ID);
     sub.hidden = false;
     empty.hidden = true;
     list.innerHTML = '<li class="cal-loading"><img src="assets/logo-ycn-green.png" alt="" width="54" height="38"><span>Loading sessions…</span></li>';
-    const showEmpty = () => { list.innerHTML = ""; empty.hidden = false; };
+    const showEmpty = () => { list.innerHTML = ""; empty.hidden = false; startStrip(); };
 
     let items = [];
     try {
@@ -502,8 +605,15 @@
     const timeText = (e) => e.allDay ? "All day"
       : fmt({ hour: "numeric", minute: "2-digit" }, e.start) + (e.end ? " – " + fmt({ hour: "numeric", minute: "2-digit" }, e.end) : "");
 
-    function render(chapter) {
-      const shown = events.filter((e) => !chapter || e.chapter === chapter).slice(0, CALENDAR_MAX);
+    // Only each place's next class: once it passes, that place's next module shows up.
+    function render() {
+      const seen = new Set();
+      const shown = events.filter((e) => {
+        const key = e.chapter || e.location || e.title;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      }).slice(0, CALENDAR_MAX);
       list.innerHTML = shown.map((e) => {
         const time = timeText(e);
         // Online classes link to Google Meet; in-person classes link to the address on Google Maps.
@@ -529,35 +639,21 @@
       }).join("");
     }
 
-    const chapters = [...new Set(events.map((e) => e.chapter).filter(Boolean))].sort();
-    if (chapters.length > 1) {
-      filters.innerHTML = ['<button type="button" class="cal-chip" aria-pressed="true" data-ch="">All chapters</button>']
-        .concat(chapters.map((c) => `<button type="button" class="cal-chip" aria-pressed="false" data-ch="${esc(c)}">${esc(c)}</button>`)).join("");
-      filters.hidden = false;
-      filters.addEventListener("click", (ev) => {
-        const b = ev.target.closest(".cal-chip"); if (!b) return;
-        filters.querySelectorAll(".cal-chip").forEach((x) => x.setAttribute("aria-pressed", x === b));
-        render(b.dataset.ch);
-      });
-    }
     empty.hidden = true;
-    render("");
+    render();
     updateChapterCards();
+    startStrip();
 
-    /* Chapters with a class on the calendar stay as cards, soonest first, with their
-       next class and any Event details / Register links. The rest go into one
-       "Also coming soon" line. If the calendar can't load, every card stays as is. */
+    /* Fill in each chapter's next class and links, and put chapters with a class
+       first (soonest first), followed by the ones still waiting for dates. */
     function updateChapterCards() {
       const grid = document.getElementById("chapter-grid");
-      const soonLine = document.getElementById("chapters-soon");
       const cards = [...grid.querySelectorAll(".chapter[data-card]")];
       const dated = [], waiting = [];
       cards.forEach((card) => {
         const next = events.find((e) => e.chapter === card.dataset.card);
         if (next) dated.push({ card, next }); else waiting.push(card);
       });
-      if (!dated.length) return;   // nothing scheduled yet: leave all cards showing "Dates coming soon"
-
       dated.sort((a, b) => a.next.start - b.next.start).forEach(({ card, next }) => {
         const line = card.querySelector(".chapter-next");
         line.textContent = "";
@@ -570,24 +666,9 @@
         const add = (href, text) => links.append(Object.assign(document.createElement("a"), { href, textContent: text, className: "chapter-link" }));
         if (isOnline(next)) add(registerLink(), "Register to join →");
         if (next.details) add(next.details, "Event details →");
-        grid.append(card);   // re-orders the cards by date
+        grid.append(card);
       });
-
-      waiting.forEach((card) => { card.hidden = true; });
-      if (waiting.length) {
-        const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text != null ? { textContent: text } : {});
-        const list = el("ul");
-        waiting.forEach((card) => {
-          const li = el("li");
-          li.append(el("strong", null, card.querySelector("h3").firstChild.textContent.trim()),
-                    document.createTextNode(" · " + (card.dataset.venue || "venue in planning")));
-          const towns = card.querySelector(".chapter-towns p");
-          if (towns) li.append(el("span", "chapters-soon-towns", "Serving " + towns.textContent));
-          list.append(li);
-        });
-        soonLine.replaceChildren(el("p", "chapters-soon-label", "Also coming soon"), list);
-        soonLine.hidden = false;
-      }
+      waiting.forEach((card) => grid.append(card));
     }
   })();
 </script>

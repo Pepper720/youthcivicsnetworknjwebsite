@@ -55,17 +55,18 @@ details.m-collapse > summary::-webkit-details-marker { display: none; }
   .team-hero h1 { font-size: 2rem; margin-bottom: 12px; }
 
   /* ---------- 2. Chapters: compact cards (name, venue, next class, links in a row) ---------- */
-  .chapters { gap: 8px; }
+  .chapter-strip { margin: 0 -16px; padding: 4px 16px 6px; }
+  .chapter-strip .chapters { gap: 10px; }
+  .chapter-strip .chapter { width: 240px; }
+  .strip-hint { font-size: .75rem; }
   .chapter { padding: 14px 16px; }
   .chapter h3 { font-size: 1.08rem; margin: 0; }
   .chapter h3 span { font-size: .62rem; margin-left: 4px; }
   .chapter-venue { font-size: .78rem; }
   .chapter-next { margin-top: 8px; font-size: .88rem; }
-  .chapter-next-label { display: inline; margin: 0 6px 0 0; }
   .chapter-note { margin-top: 8px; font-size: .72rem; }
   .chapter-links { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; padding-top: 10px; }
   .chapter-link { font-size: .85rem; }
-  .chapters-soon { font-size: .88rem; margin-top: 14px; }
   .chapters-foot { margin-top: 20px; gap: 10px 18px; }
   .chapters-foot .btn { width: 100%; }
 
