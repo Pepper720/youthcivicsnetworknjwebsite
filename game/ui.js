@@ -160,7 +160,7 @@
     const { issue } = R;
     show(statusBar(), h("div", { class: "g-card" },
       h("p", { class: "kicker" }, issue.title),
-      h("h3", { class: "g-step" }, h("span", null, "Step 2"), "Pick a plan to bring to the council"),
+      h("h2", { class: "g-step" }, h("span", null, "Step 2"), "Pick a plan to bring to the council"),
       personCard(issue),
       h("div", { class: "g-options" }, issue.options.map((o) => {
         const tooMuch = o.cost > G.budget;
@@ -210,7 +210,7 @@
 
     show(statusBar(), h("div", { class: "g-card" },
       h("p", { class: "kicker" }, R.issue.title),
-      h("h3", { class: "g-step" }, h("span", null, "Step 3"), "Win the council's vote"),
+      h("h2", { class: "g-step" }, h("span", null, "Step 3"), "Win the council's vote"),
       h("div", { class: "g-plan" },
         h("p", { class: "g-plan-label" }, "Your plan"),
         h("p", { class: "g-plan-title" }, R.option.title, R.amendment === "pilot" ? " (one-year pilot)" : ""),

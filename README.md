@@ -30,6 +30,21 @@ python3 -m http.server 8000
 
 Then visit http://localhost:8000.
 
+## Accessibility (WCAG 2.1 AA)
+
+The site aims to meet WCAG 2.1 Level AA. Automated checks run [axe-core](https://github.com/dequelabs/axe-core) on every page and every Town Hall game screen, at desktop and phone sizes. They live in `tests/` (kept off the website) and need Node.js and Python 3:
+
+```bash
+cd tests && npm install && npx playwright install chromium && npm run test:a11y
+```
+
+A few house rules keep it passing:
+
+- **Colors:** for text, use `--walnut-ink` (on light backgrounds) and `--biscuit-ink` (on pine), not `--walnut` or `--biscuit`. Those two are for backgrounds, borders and decoration.
+- **Focus:** keep the `:focus-visible` outline. A new dark section needs its class added to the list that switches to `--focus-ring-dark` in `styles.css`.
+- **Images:** decorative images get `alt="" aria-hidden="true"`; meaningful ones get a short description.
+- **Headings:** one `h1` per page, and don't skip levels.
+
 ## Publishing (Cloudflare)
 
 The site is hosted on Cloudflare and deploys from the `main` branch. It's plain HTML, so there is **no build step**:

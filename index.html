@@ -36,7 +36,7 @@
 
 <div id="loader" class="loader" role="status" aria-live="polite">
   <div class="loader-inner">
-    <img class="loader-logo" src="assets/logo-ycn-green.png" alt="" width="132" height="93">
+    <img class="loader-logo" src="assets/logo-ycn-green.png" alt="" aria-hidden="true" width="132" height="93">
     <span class="loader-state">New Jersey</span>
     <span class="loader-bar" aria-hidden="true"></span>
     <span class="sr-only">Loading…</span>
@@ -58,8 +58,8 @@
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="YCN NJ Education home">
-      <img src="assets/logo-ycn.png" alt="" width="57" height="40">
+    <a class="brand" href="/" aria-label="YCN New Jersey, Education home">
+      <img src="assets/logo-ycn.png" alt="" aria-hidden="true" width="57" height="40">
       <span class="brand-state">New Jersey</span>
     </a>
     <nav class="site-switch" aria-label="YCN NJ programs">
@@ -258,11 +258,11 @@
       <p class="swipe-hint" aria-hidden="true">Swipe to see all 4 lessons →</p>
       <div class="lessons" role="region" aria-label="Lesson modules" tabindex="0">
         <article class="lesson">
-          <a class="lesson-cover" href="https://docs.google.com/presentation/d/1Qm0e9-VNG9p6v-scSZbDwmAqhFWWoLM4d59qS54KIQ8/preview" aria-label="Open Module 1 slides: How NJ and the Federal Government Share Power">
+          <a class="lesson-cover" href="https://docs.google.com/presentation/d/1Qm0e9-VNG9p6v-scSZbDwmAqhFWWoLM4d59qS54KIQ8/preview" aria-label="Module 1 Sharing Power, open the slides">
             <span class="lesson-module">Module</span>
             <span class="lesson-num">1</span>
             <span class="lesson-cover-title">Sharing Power</span>
-            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" width="40" height="28">
+            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" aria-hidden="true" width="40" height="28">
           </a>
           <div class="lesson-body">
             <h3>How NJ and the Federal Government Share Power</h3>
@@ -275,11 +275,11 @@
           </div>
         </article>
         <article class="lesson">
-          <a class="lesson-cover" href="https://docs.google.com/presentation/d/1qfoLdY7KNH96_mXF5sTm3n5KdBP9kraHb0bwQmJl42Q/preview" aria-label="Open Module 2 slides: New Jersey State Politics">
+          <a class="lesson-cover" href="https://docs.google.com/presentation/d/1qfoLdY7KNH96_mXF5sTm3n5KdBP9kraHb0bwQmJl42Q/preview" aria-label="Module 2 State Politics, open the slides">
             <span class="lesson-module">Module</span>
             <span class="lesson-num">2</span>
             <span class="lesson-cover-title">State Politics</span>
-            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" width="40" height="28">
+            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" aria-hidden="true" width="40" height="28">
           </a>
           <div class="lesson-body">
             <h3>New Jersey State Politics</h3>
@@ -292,11 +292,11 @@
           </div>
         </article>
         <article class="lesson">
-          <a class="lesson-cover" href="https://docs.google.com/presentation/d/18bCicvPmDUVmZYI70X1BzQDOR6buhZXzpMTLEhduoZc/preview" aria-label="Open Module 3 slides: Local Politics in New Jersey">
+          <a class="lesson-cover" href="https://docs.google.com/presentation/d/18bCicvPmDUVmZYI70X1BzQDOR6buhZXzpMTLEhduoZc/preview" aria-label="Module 3 Local Politics, open the slides">
             <span class="lesson-module">Module</span>
             <span class="lesson-num">3</span>
             <span class="lesson-cover-title">Local Politics</span>
-            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" width="40" height="28">
+            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" aria-hidden="true" width="40" height="28">
           </a>
           <div class="lesson-body">
             <h3>Local Politics in New Jersey</h3>
@@ -309,11 +309,11 @@
           </div>
         </article>
         <article class="lesson">
-          <a class="lesson-cover" href="https://docs.google.com/presentation/d/1ap6_3jJOpULlMj0e_EJDKfo0nB5_kX8_IDLLpUq8mH8/preview" aria-label="Open Module 4 slides: How Elections and Voting Work">
+          <a class="lesson-cover" href="https://docs.google.com/presentation/d/1ap6_3jJOpULlMj0e_EJDKfo0nB5_kX8_IDLLpUq8mH8/preview" aria-label="Module 4 Elections &amp; Voting, open the slides">
             <span class="lesson-module">Module</span>
             <span class="lesson-num">4</span>
             <span class="lesson-cover-title">Elections &amp; Voting</span>
-            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" width="40" height="28">
+            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" aria-hidden="true" width="40" height="28">
           </a>
           <div class="lesson-body">
             <h3>How Elections and Voting Work</h3>
@@ -438,7 +438,7 @@
     sub.href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(CALENDAR_ID);
     sub.hidden = false;
     empty.hidden = true;
-    list.innerHTML = '<li class="cal-loading"><img src="assets/logo-ycn-green.png" alt="" width="54" height="38"><span>Loading sessions…</span></li>';
+    list.innerHTML = '<li class="cal-loading"><img src="assets/logo-ycn-green.png" alt="" aria-hidden="true" width="54" height="38"><span>Loading sessions…</span></li>';
     const showEmpty = () => { list.innerHTML = ""; empty.hidden = false; };
 
     let items = [];

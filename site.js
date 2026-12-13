@@ -93,8 +93,13 @@
     const open = nav.classList.toggle("open");
     toggle.setAttribute("aria-expanded", open);
   });
+  const closeNav = () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); };
   nav.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); }
+    if (e.target.tagName === "A") closeNav();
+  });
+  // Escape closes the open phone menu and puts focus back on its button.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { closeNav(); toggle.focus(); }
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();

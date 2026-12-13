@@ -1,0 +1,12 @@
+{
+  "name": "youthcivicsnetworknj-website",
+  "private": true,
+  "description": "Static site. No build step; this file only holds the accessibility test tools.",
+  "scripts": {
+    "test:a11y": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0"
+  }
+}

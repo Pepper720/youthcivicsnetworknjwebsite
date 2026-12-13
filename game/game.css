@@ -11,7 +11,7 @@
 .g-sub { font-size: 1.15rem; margin: 28px 0 14px; }
 .g-muted { color: var(--ink-soft); margin: 0; }
 .g-good { color: var(--teal) !important; }
-.g-bad { color: var(--walnut) !important; }
+.g-bad { color: var(--walnut-ink) !important; }
 
 /* How to play */
 .g-how { padding-left: 22px; margin: 18px 0 0; color: var(--ink-soft); }
@@ -21,7 +21,7 @@
 .g-member-intro { display: flex; gap: 14px; align-items: flex-start; background: var(--cream); border-radius: 14px; padding: 16px; }
 .g-member-intro p { margin: 4px 0 0; font-size: .93rem; color: var(--ink-soft); line-height: 1.5; }
 .g-member-intro strong { display: block; font-family: var(--f-head); color: var(--pine); font-size: 1.1rem; }
-.g-motto { display: block; font: 700 .7rem var(--f-cap); letter-spacing: .14em; text-transform: uppercase; color: var(--walnut); }
+.g-motto { display: block; font: 700 .7rem var(--f-cap); letter-spacing: .14em; text-transform: uppercase; color: var(--walnut-ink); }
 .g-start { margin-top: 26px; font-size: 1.05rem; padding: 17px 28px; }
 
 .g-avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 800 1.35rem/1 var(--f-num); padding-top: 3px; }
@@ -46,11 +46,11 @@
 
 /* Resident request */
 .g-request { background: var(--cream); border-left: 5px solid var(--biscuit); border-radius: 12px; padding: 14px 18px; margin: 14px 0 6px; }
-.g-request-from { margin: 0 0 4px; font: 700 .82rem var(--f-cap); color: var(--walnut); }
+.g-request-from { margin: 0 0 4px; font: 700 .82rem var(--f-cap); color: var(--walnut-ink); }
 .g-request-story { margin: 0; font-size: 1.05rem; color: var(--ink); }
 
 /* Steps */
-.g-step { font-size: 1.25rem; margin: 22px 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.g-step, .g-card h2.g-step { font-size: 1.25rem; font-weight: 700; margin: 22px 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
 .g-step span { font: 700 .72rem var(--f-cap); letter-spacing: .18em; text-transform: uppercase; background: var(--pine); color: #fff; padding: 5px 9px 4px; border-radius: 6px; }
 
 /* Whose job buttons */
@@ -73,7 +73,7 @@
 .g-option { gap: 8px; }
 .g-option:disabled { opacity: .55; cursor: not-allowed; }
 .g-option-title, .g-plan-title { font-family: var(--f-head); font-weight: 700; color: var(--pine); font-size: 1.05rem; line-height: 1.25; }
-.g-option-cost { font: 800 1rem var(--f-num); color: var(--walnut); margin: 0; }
+.g-option-cost { font: 800 1rem var(--f-num); color: var(--walnut-ink); margin: 0; }
 .g-option-cost.is-earn { color: var(--teal); }
 .g-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .g-chip { font: 700 .75rem var(--f-cap); padding: 4px 9px; border-radius: 999px; }
@@ -151,7 +151,7 @@
 .g-next-path { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .16); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; }
 .g-next-path h4 { color: #fff; font-size: 1.25rem; font-weight: 900; margin: 0 0 6px; }
 .g-next-path p { color: rgb(255 255 255 / .82); margin: 0 0 16px; font-size: .97rem; }
-.g-next-for { font: 700 .75rem var(--f-cap) !important; letter-spacing: .16em; text-transform: uppercase; color: var(--biscuit) !important; margin: 0 0 6px !important; }
+.g-next-for { font: 700 .75rem var(--f-cap) !important; letter-spacing: .16em; text-transform: uppercase; color: var(--biscuit-ink) !important; margin: 0 0 6px !important; }
 .g-next-path > .btn, .g-next-actions { margin-top: auto; }
 .g-next-path > .btn { align-self: flex-start; }
 .g-next-actions { display: flex; flex-wrap: wrap; gap: 10px; }
