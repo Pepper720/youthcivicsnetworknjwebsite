@@ -158,6 +158,7 @@ p { margin: 0 0 1em; }
 .status::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--biscuit); margin-top: .4em; }
 .status-go { color: #fff; }
 .status-go::before { background: #7fd3b8; box-shadow: 0 0 0 4px rgb(127 211 184 / .2); }
+.chapter-serves { margin: -10px 0 14px; padding-left: 16px; font-size: .85rem; line-height: 1.45; color: rgb(255 255 255 / .72); }
 .chapter-next { margin: -8px 0 16px; font-size: .92rem; color: rgb(255 255 255 / .7); padding-left: 16px; }
 .chapter-next.has-date { color: #fff; }
 .chapter-next strong { color: var(--khaki); }

@@ -60,6 +60,7 @@ details.m-collapse > summary::-webkit-details-marker { display: none; }
   .chapter h3 { font-size: 1.08rem; margin: 0; }
   .chapter h3 span { font-size: .62rem; margin-left: 4px; }
   .chapter .status { font-size: .78rem; margin: 4px 0 0; }
+  .chapter-serves { font-size: .78rem; margin: 4px 0 0; padding-left: 0; }
   .chapter-next { font-size: .85rem; margin: 6px 0 0; }
   .chapter-note { margin: 8px 0 0; font-size: .72rem; }
   .chapter .leaders { display: none; }

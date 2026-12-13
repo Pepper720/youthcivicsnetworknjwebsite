@@ -116,12 +116,14 @@
       <h2>Chapters across New Jersey</h2>
       <p class="section-lede">Each chapter is run by a Local Chapter Leader (LCL), a high schooler from that community, and meets once a month. <span class="m-hide">Upcoming class dates below come straight from our calendar. </span>Sign up under your chapter to hear about new dates.</p>
       <div class="chapters">
-        <article class="chapter" data-card="New Providence">
-          <h3>New Providence</h3>
-          <p class="status status-go">Classes at the Summit YMCA</p>
+        <article class="chapter" data-card="Flagship">
+          <h3>Flagship</h3>
+          <p class="status status-go">Classes at the Summit Area YMCA</p>
+          <p class="chapter-serves">Serving Berkeley Heights, Gillette, Millburn, New Providence, Short Hills, Springfield, Stirling and Summit</p>
           <p class="chapter-next">Dates coming soon</p>
           <div class="chapter-links">
-            <a class="chapter-link" data-chapter="New Providence" href="#">Get <span class="m-hide">session </span>updates →</a>
+            <!-- data-prefill must match the session-updates form's answer option exactly -->
+            <a class="chapter-link" data-chapter="Flagship" data-prefill="New Providence" href="#">Get <span class="m-hide">session </span>updates →</a>
           </div>
         </article>
         <article class="chapter" data-card="Chatham">
@@ -156,6 +158,14 @@
           <p class="chapter-next">Dates coming soon</p>
           <div class="chapter-links">
             <a class="chapter-link" data-chapter="Montgomery" href="#">Get <span class="m-hide">session </span>updates →</a>
+          </div>
+        </article>
+        <article class="chapter" data-card="Westfield">
+          <h3>Westfield</h3>
+          <p class="status status-go">Classes at Westfield Memorial Library</p>
+          <p class="chapter-next">Dates coming soon</p>
+          <div class="chapter-links">
+            <a class="chapter-link" data-chapter="Westfield" href="#">Get <span class="m-hide">session </span>updates →</a>
           </div>
         </article>
         <article class="chapter" data-card="Virtual">
@@ -418,11 +428,12 @@
   const CALENDAR_MAX = 8;
 
   const CHAPTER_MATCH = {
-    "New Providence": ["New Providence", "Summit YMCA"],
+    "Flagship": ["Flagship", "Summit Area YMCA", "Summit YMCA", "New Providence", "Summit"],
     "Chatham": ["Chatham"],
     "Ridgewood": ["Ridgewood"],
     "Bridgeton": ["Bridgeton"],
     "Montgomery": ["Montgomery"],
+    "Westfield": ["Westfield"],
     "Virtual": ["Virtual", "Virtrual", "Google Meet"],
   };
 
