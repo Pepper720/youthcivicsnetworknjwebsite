@@ -12,7 +12,7 @@ It's a plain static site with no build step:
 - `site.js`: shared code for both pages, including the form links, mobile menu and loading animation
 - `styles.css`: colors and fonts from the YCN 2026–2027 Branding Guidelines
 - `mobile.css`: phone-only layout (screens 600px wide or less), loaded last on every page. Desktop and tablet ignore it. In the HTML, `m-hide` text is hidden on phones, `m-show` text only shows on phones, and `<details class="m-collapse">` and `<section class="fold">` sections are tap-to-open on phones and always open on larger screens.
-- `assets/`: official YCN logos (taken from the brand guide) and the NJ State House header photo (Ajay Suresh, CC BY 4.0, credited in the footer)
+- `assets/`: the YCN New Jersey logo (`logo-nj-white.svg` for green backgrounds, `logo-nj-green.svg` for light ones, `favicon.svg`/`.png` for the browser tab), the older YCN logos, and the NJ State House header photo (Ajay Suresh, CC BY 4.0, credited in the footer)
 
 ## Editing
 

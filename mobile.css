@@ -29,7 +29,7 @@ details.m-collapse > summary::-webkit-details-marker { display: none; }
 
   /* ---------- 7. Slimmer header ---------- */
   .header-inner { min-height: 56px; }
-  .brand img { height: 34px; }
+  .brand img { height: 46px; }
   .site-switch a { padding: 7px 11px; font-size: .78rem; }
 
   /* ---------- Hero ---------- */
@@ -96,7 +96,7 @@ details.m-collapse > summary::-webkit-details-marker { display: none; }
   .contact-inner { gap: 18px; }
   .contact-email { font-size: 1rem; padding: 14px 18px; }
   .site-footer { padding: 36px 0; }
-  .footer-about img { width: 190px; margin-bottom: 14px; }
+  .footer-about img { width: 170px; margin-bottom: 14px; }
   .footer-top { gap: 28px; margin-bottom: 28px; }
   .footer-nav { grid-template-columns: 1fr 1fr; gap: 20px; }
   .footer-nav a { padding: 8px 0; }
