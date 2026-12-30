@@ -43,14 +43,11 @@
   </div>
 </div>
 <script>
-  /* Back/Forward: skip the loader entirely */
+  /* The loader greets people arriving from elsewhere. Moving between our pages, and Back/Forward, skip it. */
   (function () {
     var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    if (nav && nav.type === "back_forward") {
-      var l = document.getElementById("loader");
-      l.style.transition = "none";
-      l.classList.add("is-hidden");
-    }
+    var fromHere = document.referrer.indexOf(location.origin + "/") === 0;
+    if (fromHere || (nav && nav.type === "back_forward")) document.getElementById("loader").hidden = true;
   })();
 </script>
 
@@ -63,16 +60,18 @@
       <span class="brand-state">New Jersey</span>
     </a>
     <nav class="site-switch" aria-label="YCN NJ programs">
-      <a href="/">Education</a>
+      <a href="/" aria-current="true">Education</a>
       <a href="policy.html">Policy</a>
     </nav>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <a href="#board">State board</a>
-      <a href="#leaders">Chapter leaders</a>
-      <a class="nav-cta" href="#join">Join us</a>
+      <a href="/#curriculum">Lessons</a>
+      <a href="/#join">Lead a chapter</a>
+      <a href="/#venues">For venues</a>
+      <a href="team.html" aria-current="page">Team</a>
+      <a class="nav-cta" href="/#chapters">Find a class</a>
     </nav>
   </div>
 </header>
@@ -82,8 +81,7 @@
   <!-- TEAM HERO -->
   <section class="team-hero">
     <div class="wrap">
-      <p class="kicker">Meet the team</p>
-      <h1>Run by students, for students.</h1>
+      <h1>Our team</h1>
       <p class="lede">Every YCN NJ lesson is planned, built and taught by high schoolers. Here are some of the people making it happen.</p>
     </div>
   </section>
@@ -91,8 +89,7 @@
   <!-- STATE BOARD -->
   <section id="board" class="section">
     <div class="wrap">
-      <p class="kicker">State Executive Board</p>
-      <h2>Leading YCN NJ statewide</h2>
+      <h2>State Executive Board</h2>
       <div class="members">
         <article class="member">
           <img class="member-photo" src="assets/team/soham.jpg" alt="" aria-hidden="true" width="240" height="240" loading="lazy">
@@ -110,14 +107,13 @@
   <!-- CHAPTER LEADERS -->
   <section id="leaders" class="section section-khaki">
     <div class="wrap">
-      <p class="kicker">Local Chapter Leaders</p>
-      <h2>Teaching civics in their communities</h2>
+      <h2>Local Chapter Leaders</h2>
       <div class="members">
         <article class="member">
           <img class="member-photo" src="assets/team/sonya.jpg" alt="" aria-hidden="true" width="240" height="240" loading="lazy">
           <div class="member-body">
             <h3>Sonya</h3>
-            <p class="member-role">Local Chapter Leader <span class="member-chapter">· Flagship</span></p>
+            <p class="member-role">Local Chapter Leader <span class="member-chapter">Flagship</span></p>
             <dl class="member-facts"><div><dt>School</dt><dd>New Providence High School</dd></div><div><dt>Beyond YCN</dt><dd>New Jersey Youth Chorus, New Providence Marching Band and theater</dd></div><div><dt>Interests</dt><dd>Arts and crafts, tennis, travel, hiking, animals and time with friends</dd></div></dl>
           </div>
         </article>
@@ -125,7 +121,7 @@
           <img class="member-photo" src="assets/team/antarip.jpg" alt="" aria-hidden="true" width="240" height="240" loading="lazy">
           <div class="member-body">
             <h3>Antarip</h3>
-            <p class="member-role">Local Chapter Leader <span class="member-chapter">· Flagship</span></p>
+            <p class="member-role">Local Chapter Leader <span class="member-chapter">Flagship</span></p>
             <dl class="member-facts"><div><dt>School</dt><dd>Union County Magnet High School</dd></div><div><dt>Interests</dt><dd>Listening to and playing music, tennis and time with friends</dd></div></dl>
           </div>
         </article>
@@ -133,7 +129,7 @@
           <img class="member-photo" src="assets/team/phoebe.jpg" alt="" aria-hidden="true" width="240" height="240" loading="lazy">
           <div class="member-body">
             <h3>Phoebe</h3>
-            <p class="member-role">Local Chapter Leader <span class="member-chapter">· Chatham</span></p>
+            <p class="member-role">Local Chapter Leader <span class="member-chapter">Chatham</span></p>
             <dl class="member-facts"><div><dt>Beyond YCN</dt><dd>All-State Choir, Honors Choir and local theater</dd></div><div><dt>Interests</dt><dd>Music and the performing arts</dd></div></dl>
             <p class="member-why"><span>Why YCN</span>Looking forward to teaching civics to the Chatham community.</p>
           </div>
@@ -142,7 +138,7 @@
           <img class="member-photo" src="assets/team/chris.jpg" alt="" aria-hidden="true" width="240" height="240" loading="lazy">
           <div class="member-body">
             <h3>Chris</h3>
-            <p class="member-role">Local Chapter Leader <span class="member-chapter">· Ridgewood</span></p>
+            <p class="member-role">Local Chapter Leader <span class="member-chapter">Ridgewood</span></p>
             <dl class="member-facts"><div><dt>Interests</dt><dd>Piano, tennis, history and politics</dd></div></dl>
             <p class="member-why"><span>Why YCN</span>Excited to get to work!</p>
           </div>
@@ -151,7 +147,7 @@
           <img class="member-photo" src="assets/team/joey.jpg" alt="" aria-hidden="true" width="240" height="240" loading="lazy">
           <div class="member-body">
             <h3>Joey</h3>
-            <p class="member-role">Local Chapter Leader <span class="member-chapter">· Bridgeton</span></p>
+            <p class="member-role">Local Chapter Leader <span class="member-chapter">Bridgeton</span></p>
             <dl class="member-facts"><div><dt>School</dt><dd>Cumberland County Technical Education Center</dd></div><div><dt>Beyond YCN</dt><dd>Eagle Scout, Lodge Chief of Lenape Lodge 8 of the Order of the Arrow, three-time class president, Model Congress Club, and cross country and track &amp; field</dd></div></dl>
             <p class="member-why"><span>Why YCN</span>Excited to help bring civic education to the youth of South Jersey.</p>
           </div>
@@ -163,25 +159,23 @@
   <!-- JOIN -->
   <section id="join" class="section">
     <div class="wrap">
-      <p class="kicker">Join us</p>
-      <h2>Want to see your name here?</h2>
+      <h2>In high school? Join us.</h2>
       <div class="join-policy">
         <article class="path path-featured join-main">
-          <p class="path-for">For high schoolers</p>
           <h3>Start a chapter</h3>
-          <p>Become a Local Chapter Leader and bring YCN to your town. You'll teach our ready-made lessons once a month, and we'll support you the whole way.</p>
-          <a class="btn btn-light" data-link="lcl" href="#">LCL interest form</a>
+          <p>Become a Local Chapter Leader and bring YCN to your town. You'll teach our <a href="/#curriculum">ready-made lessons</a> once a month, and we'll support you the whole way.</p>
+          <a class="btn btn-light" data-link="lcl" href="#">Apply to lead a chapter</a>
         </article>
         <article class="path join-side">
-          <p class="path-for">For high schoolers</p>
-          <h3>Join YCN NJ Policy</h3>
+          <h3>Join the policy team</h3>
           <p>Research New Jersey policy, teach it, and advocate for stronger civic education with school boards, town councils and lawmakers.</p>
           <div class="path-actions">
             <a class="btn btn-pine" data-link="policy" href="#">Apply to the policy team</a>
-            <a class="btn btn-outline-pine" href="policy.html">Explore YCN NJ Policy →</a>
+            <a class="text-link" href="policy.html">About YCN NJ Policy</a>
           </div>
         </article>
       </div>
+      <p class="family-link">Have a child in grades 4–8? <a href="/#chapters">Find a class for them</a>.</p>
     </div>
   </section>
 
@@ -189,8 +183,7 @@
   <section id="contact" class="section section-pine contact">
     <div class="wrap contact-inner">
       <div>
-        <p class="kicker">Contact</p>
-        <h2>Questions? Say hi.</h2>
+        <h2>Contact us</h2>
         <p>Parents, teachers, librarians and students: we'd love to hear from you.</p>
       </div>
       <a class="contact-email" href="mailto:youthcivicsnetworknj@gmail.com">youthcivicsnetworknj@gmail.com</a>
@@ -201,11 +194,39 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <img src="assets/logo-wordmark.png" alt="Youth Civics Network" width="230" height="51">
-    <p>YCN NJ is a student-run, nonpartisan organization. We never promote any political party or ideology. Fiscally sponsored by Hack Club, a 501(c)(3) nonprofit.</p>
-    <p class="footer-links"><a href="/">YCN NJ Education</a> · <a href="policy.html">YCN NJ Policy</a> · <a href="team.html">Meet the team</a> · <a href="game.html">Town Hall game</a> · <a href="privacy.html">Privacy policy</a></p>
+    <div class="footer-top">
+      <div class="footer-about">
+        <img src="assets/logo-wordmark.png" alt="Youth Civics Network" width="230" height="51">
+        <p>YCN NJ is a student-run, nonpartisan organization. We never promote any political party or ideology. Fiscally sponsored by Hack Club, a <span class="nowrap">501(c)(3)</span> nonprofit.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h2>For families</h2>
+          <ul>
+            <li><a href="/#chapters">Find a class</a></li>
+            <li><a href="/#curriculum">Lessons</a></li>
+            <li><a href="game.html">Town Hall game</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Get involved</h2>
+          <ul>
+            <li><a href="/#join">Lead a chapter</a></li>
+            <li><a href="policy.html">Policy team</a></li>
+            <li><a href="/#venues">Host or book a class</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>YCN NJ</h2>
+          <ul>
+            <li><a href="team.html">Our team</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
     <p class="footer-small">© <span id="year">2026</span> Youth Civics Network New Jersey</p>
-    <p class="footer-small footer-credit">Header photo: New Jersey State House by <a href="https://commons.wikimedia.org/wiki/File:New_Jersey_State_House_-_2_(55141979306).jpg">Ajay Suresh</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
 </footer>
 

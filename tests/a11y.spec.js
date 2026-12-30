@@ -88,3 +88,20 @@ test("every Town Hall game screen passes", async ({ page }) => {
   }
   expect(checked.has("report card")).toBe(true);
 });
+
+test("class list says so when Google Calendar can't be reached", async ({ page }) => {
+  await page.route("**/calendar/v3/**", (route) => route.abort());
+  await open(page, "index.html");
+  await expect(page.locator("#class-alert")).toContainText("We couldn't load our class dates");
+  await expect(page.locator(".class-row").first()).not.toContainText("coming soon");
+  await expectNoViolations(page, "index.html without the calendar");
+});
+
+test("privacy links open their section on phones", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Sections are always open on larger screens");
+  await open(page, "privacy.html");
+  await expect(page.locator(".google-notice")).toBeHidden();
+  await page.click('.policy-summary a[href="#google"]');
+  await expect(page.locator(".google-notice")).toBeVisible();
+  await expectNoViolations(page, "privacy.html with a section open");
+});

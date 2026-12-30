@@ -4,7 +4,7 @@
 .game { max-width: 880px; margin: 0 auto; }
 .game-note { max-width: 880px; margin: 18px auto 0; font-size: .85rem; color: var(--ink-soft); text-align: center; }
 
-.g-card { background: #fff; border-radius: 20px; box-shadow: var(--shadow); padding: clamp(22px, 4vw, 36px); border: 1px solid var(--line); }
+.g-card { background: #fff; border-radius: 18px; padding: clamp(22px, 4vw, 36px); border: 1px solid var(--line); }
 .g-card h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); font-weight: 900; max-width: none; outline: none; }
 .g-card h3 { outline: none; }
 .g-lede { font-size: 1.1rem; color: var(--ink-soft); max-width: 62ch; }
@@ -21,8 +21,9 @@
 .g-member-intro { display: flex; gap: 14px; align-items: flex-start; background: var(--cream); border-radius: 14px; padding: 16px; }
 .g-member-intro p { margin: 4px 0 0; font-size: .93rem; color: var(--ink-soft); line-height: 1.5; }
 .g-member-intro strong { display: block; font-family: var(--f-head); color: var(--pine); font-size: 1.1rem; }
-.g-motto { display: block; font: 700 .7rem var(--f-cap); letter-spacing: .14em; text-transform: uppercase; color: var(--walnut-ink); }
+.g-motto { display: block; font: 700 .88rem/1.4 var(--f-cap); color: var(--walnut-ink); }
 .g-start { margin-top: 26px; font-size: 1.05rem; padding: 17px 28px; }
+.g-intro .g-start { margin: 22px 0 8px; }
 
 .g-avatar { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 800 1.35rem/1 var(--f-num); padding-top: 3px; }
 .g-avatar-you { background: var(--pine); font-size: .85rem; letter-spacing: .04em; }
@@ -30,9 +31,9 @@
 /* Status bar */
 .g-status { background: var(--pine); color: #fff; border-radius: 18px; padding: 16px 20px; margin-bottom: 16px; position: sticky; top: 72px; z-index: 5; box-shadow: var(--shadow); }
 .g-status-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
-.g-round { font: 700 .78rem var(--f-cap); letter-spacing: .18em; text-transform: uppercase; color: var(--khaki); }
+.g-round { font: 700 .95rem var(--f-cap); color: var(--khaki); }
 .g-budget { font: 800 1.35rem/1 var(--f-num); padding-top: 2px; }
-.g-budget .g-label { font: 700 .72rem var(--f-cap); letter-spacing: .14em; text-transform: uppercase; color: var(--khaki); margin-right: 6px; vertical-align: 3px; }
+.g-budget .g-label { font: 700 .95rem var(--f-cap); color: var(--khaki); margin-right: 4px; vertical-align: 2px; }
 .g-budget.is-low { color: #ffcf8a; }
 .g-meters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 18px; }
 .g-meter { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 8px; }
@@ -45,13 +46,16 @@
 .g-meters-final { background: var(--pine); color: #fff; border-radius: 16px; padding: 16px 20px; margin-top: 8px; }
 
 /* Resident request */
-.g-request { background: var(--cream); border-left: 5px solid var(--biscuit); border-radius: 12px; padding: 14px 18px; margin: 14px 0 6px; }
+.g-request { background: var(--cream); border-radius: 12px; padding: 14px 18px; margin: 14px 0 6px; }
 .g-request-from { margin: 0 0 4px; font: 700 .82rem var(--f-cap); color: var(--walnut-ink); }
 .g-request-story { margin: 0; font-size: 1.05rem; color: var(--ink); }
 
 /* Steps */
 .g-step, .g-card h2.g-step { font-size: 1.25rem; font-weight: 700; margin: 22px 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-.g-step span { font: 700 .72rem var(--f-cap); letter-spacing: .18em; text-transform: uppercase; background: var(--pine); color: #fff; padding: 5px 9px 4px; border-radius: 6px; }
+.g-step span { font: inherit; color: var(--teal); }
+.g-step span::after { content: ":"; }
+.g-card > .g-step:first-child { margin-top: 0; }
+.g-problem { margin: -4px 0 16px; font-weight: 700; color: var(--ink-soft); }
 
 /* Whose job buttons */
 .g-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
@@ -83,7 +87,7 @@
 /* Plan + amendments */
 .g-plan { background: var(--cream); border-radius: 14px; padding: 16px 18px; display: grid; gap: 8px; justify-items: start; margin-bottom: 20px; }
 .g-plan p { margin: 0; }
-.g-plan-label { font: 700 .72rem var(--f-cap); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); margin: 18px 0 10px; }
+.g-plan-label { font: 700 .95rem var(--f-cap); color: var(--pine); margin: 18px 0 10px; }
 .g-plan .g-plan-label { margin: 0; }
 .g-link { font: 700 .9rem var(--f-cap); background: none; border: 0; padding: 4px 0; color: var(--teal); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .g-amends { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -101,7 +105,6 @@
 @media (max-width: 900px) { .g-council { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .g-council { grid-template-columns: 1fr; } }
 .g-seat { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px; padding: 14px; background: #fff; }
-.g-seat.is-you { background: var(--cream); align-items: center; }
 .g-seat-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .g-seat strong { font-family: var(--f-head); color: var(--pine); }
 .g-lean { font: 700 .78rem var(--f-cap); padding: 3px 8px; border-radius: 6px; align-self: flex-start; }
@@ -135,23 +138,21 @@
 /* Report card */
 .g-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 12px; }
 .g-stats div { background: var(--cream); border-radius: 14px; padding: 14px; display: flex; flex-direction: column-reverse; gap: 4px; }
-.g-stats dt { font: 700 .72rem var(--f-cap); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
+.g-stats dt { font: 700 .88rem/1.3 var(--f-cap); color: var(--ink-soft); }
 .g-stats dd { margin: 0; font: 800 1.6rem/1 var(--f-num); color: var(--pine); padding-top: 3px; }
-.g-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
-.g-terms div { border-left: 4px solid var(--biscuit); padding: 2px 0 2px 12px; }
+.g-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; margin: 0; }
+.g-terms div { border-top: 1px solid var(--line); padding: 12px 0 4px; }
 .g-terms dt { font-family: var(--f-head); font-weight: 700; color: var(--pine); }
 .g-terms dd { margin: 0; color: var(--ink-soft); font-size: .93rem; }
 
 /* "Do civics for real" nudge on the report card */
 .g-next { margin-top: 30px; background: var(--pine); color: #fff; border-radius: 18px; padding: clamp(22px, 4vw, 32px); }
-.g-next .kicker { color: var(--khaki); margin-bottom: 8px; }
 .g-next h3 { color: #fff; font-size: clamp(1.4rem, 3.2vw, 1.9rem); font-weight: 900; margin: 0 0 8px; outline: none; }
 .g-next-lede { color: rgb(255 255 255 / .85); margin: 0 0 20px; max-width: 58ch; }
-.g-next-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.g-next-path { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .16); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; }
+.g-next-paths { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+.g-next-path { border-top: 1px solid rgb(255 255 255 / .3); padding: 18px 0 0; display: flex; flex-direction: column; }
 .g-next-path h4 { color: #fff; font-size: 1.25rem; font-weight: 900; margin: 0 0 6px; }
 .g-next-path p { color: rgb(255 255 255 / .82); margin: 0 0 16px; font-size: .97rem; }
-.g-next-for { font: 700 .75rem var(--f-cap) !important; letter-spacing: .16em; text-transform: uppercase; color: var(--biscuit-ink) !important; margin: 0 0 6px !important; }
 .g-next-path > .btn, .g-next-actions { margin-top: auto; }
 .g-next-path > .btn { align-self: flex-start; }
 .g-next-actions { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -163,10 +164,10 @@
   .g-options, .g-amends, .g-council-intro, .g-terms, .g-next-paths { grid-template-columns: 1fr; }
   .g-meters, .g-stats { grid-template-columns: 1fr 1fr; }
   .g-status { top: 64px; padding: 12px 14px; }
-  .g-meter-name { font-size: .75rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .g-roll li { animation: none; }
   .g-bar-fill, .g-level, .g-option, .g-amend { transition: none; }
 }
 .g-actions-tight { margin-top: 14px; }
+.g-restart { margin: 14px 0 0; text-align: center; }

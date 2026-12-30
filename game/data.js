@@ -32,17 +32,17 @@
     { id: "priya",  name: "Priya",  color: "#3f9591", motto: "Parks & nature",
       about: "Priya leads the Lantern Hill garden club. She cares about parks, trees and bringing neighbors together.",
       cares: { nature: 2, community: 1, kids: 0.25 } },
-    { id: "walt",   name: "Walt",   color: "#c69c6e", motto: "Main Street matters",
+    { id: "walt",   name: "Walt",   color: "#c69c6e", ink: "#003322", motto: "Main Street matters",
       about: "Walt runs the hardware store on Main Street. He wants local shops to do well and the town to feel lively.",
       cares: { business: 2, community: 1, budget: 0.5 } },
   ];
 
   /* Groups of residents. Their happiness goes up and down with your choices. */
   TH.GROUPS = [
-    { id: "families", name: "Families",    icon: "🏡", weights: { safety: 1, kids: 1, community: 0.5 } },
-    { id: "seniors",  name: "Seniors",     icon: "🌳", weights: { safety: 1, nature: 0.5, community: 0.5, budget: 0.5 } },
-    { id: "students", name: "Students",    icon: "🎒", weights: { kids: 1.5, nature: 0.5, community: 0.5 } },
-    { id: "shops",    name: "Shop owners", icon: "🏪", weights: { business: 1.5, community: 0.5, budget: 0.25 } },
+    { id: "families", name: "Families",    short: "Families", weights: { safety: 1, kids: 1, community: 0.5 } },
+    { id: "seniors",  name: "Seniors",     short: "Seniors", weights: { safety: 1, nature: 0.5, community: 0.5, budget: 0.5 } },
+    { id: "students", name: "Students",    short: "Students", weights: { kids: 1.5, nature: 0.5, community: 0.5 } },
+    { id: "shops",    name: "Shop owners", short: "Shops", weights: { business: 1.5, community: 0.5, budget: 0.25 } },
   ];
 
   TH.LEVELS = [

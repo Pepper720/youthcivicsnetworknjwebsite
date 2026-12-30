@@ -11,14 +11,15 @@ It's a plain static site with no build step:
 - `privacy.html`: **Privacy policy**, linked from every page footer. Update it if the site starts using new services (for example analytics).
 - `site.js`: shared code for both pages, including the form links, mobile menu and loading animation
 - `styles.css`: colors and fonts from the YCN 2026–2027 Branding Guidelines
-- `mobile.css`: phone-only layout (screens 600px wide or less), loaded last on every page. Desktop and tablet ignore it. In the HTML, `m-hide` text is hidden on phones, `m-show` text only shows on phones, and `<details class="m-collapse">` sections are tap-to-open on phones and always open on larger screens.
+- `mobile.css`: phone-only layout (screens 600px wide or less), loaded last on every page. Desktop and tablet ignore it. In the HTML, `m-hide` text is hidden on phones, `m-show` text only shows on phones, and `<details class="m-collapse">` and `<section class="fold">` sections are tap-to-open on phones and always open on larger screens.
 - `assets/`: official YCN logos (taken from the brand guide) and the NJ State House header photo (Ajay Suresh, CC BY 4.0, credited in the footer)
 
 ## Editing
 
 - **Form links:** at the top of `site.js`, paste the Google Form URLs into the `LINKS` block (`lcl`, `policy`, `host`, `book`, `updates`). Any link left empty opens a pre-addressed email to youthcivicsnetworknj@gmail.com instead.
-- **Chapters:** each chapter is an `<article class="chapter">` card. Copy one to add a chapter, and update its status line when a venue is confirmed.
-- **Calendar:** set `CALENDAR_ID` and `CALENDAR_API_KEY` near the bottom of `index.html`.
+- **Classes and chapters:** each place is one `<li class="class-row">` under "Classes near you" in `index.html`. Copy one to add a chapter, give it a new `data-card` name, and add that name to `CHAPTER_MATCH` near the bottom of the file. The date, time, map link and lesson come from Google Calendar.
+- **Calendar:** set `CALENDAR_ID` and `CALENDAR_API_KEY` near the bottom of `index.html`. Put "Module 1" to "Module 4" in an event's title and the row links to that lesson. Each row shows only that place's next class.
+- **Header and footer:** the same links appear on every page, so change them in all five files. `policy.html` has its own short header menu.
 
 ## Preview locally
 

@@ -14,23 +14,19 @@
     register: "https://docs.google.com/forms/d/e/1FAIpQLSe712yDb3K_MzStetHon3wad4GOps1-qmuGa4dsxVigmShPJQ/viewform",  // Virtual class sign-up form (from setupSignupForm's log). Online classes link here instead of to Google Meet.
     updates: "https://docs.google.com/forms/d/e/1FAIpQLScMV40Cbc3ZPrDLa7sHsSVmzaVbXFWmkcNi0P2aXIXR6vohqQ/viewform",  // Chapter session updates form
   };
-  /* Optional: make each chapter card preselect its town in the updates form.
-     In the form, open ⋮ → "Get pre-filled link", pick any chapter, click "Get link",
-     and copy the "entry.123456789" part of that link into the quotes below.
-     Each card sends its data-chapter name (or data-prefill, if set), which must
-     match the form's answer option exactly. */
-  const UPDATES_CHAPTER_FIELD = "entry.98346331";
   const EMAIL = "youthcivicsnetworknj@gmail.com";
 
   const SUBJECTS = {
+    updates: "YCN NJ class updates",
     lcl: "I want to start a YCN NJ chapter",
-    policy: "Policy department application",
+    policy: "Policy team application",
     host: "Hosting YCN NJ at our venue",
     book: "Booking a personalized lesson",
     register: "Registering for a YCN NJ virtual class",
     partner: "Working with YCN NJ Policy (school board / town council)",
   };
   const BODIES = {
+    updates: "Parent/guardian name:\nChild's grade:\nTown:\n",
     register: "Parent/guardian name:\nStudent's first name:\nGrade:\nWhich class:\n",
     partner: "Name and role:\nBoard or council:\nTown:\nWhat you'd like to discuss:\n",
     host: "Venue name:\nTown:\nPreferred days/times:\nRoom capacity:\nContact name & phone:\n",
@@ -41,44 +37,45 @@
   const linkFor = (key) => LINKS[key] || mailto(SUBJECTS[key], BODIES[key]);
   window.YCN = { linkFor };   // used by things built after the page loads, like the game's report card
   document.querySelectorAll("[data-link]").forEach((a) => { a.href = linkFor(a.dataset.link); });
-  // Chapter cards (Education page only)
-  document.querySelectorAll("[data-chapter]").forEach((a) => {
-    const chapter = a.dataset.chapter;
-    const answer = a.dataset.prefill || chapter;
-    if (LINKS.updates) {
-      a.href = UPDATES_CHAPTER_FIELD
-        ? `${LINKS.updates}?usp=pp_url&${UPDATES_CHAPTER_FIELD}=${encodeURIComponent(answer)}`
-        : LINKS.updates;
-    } else {
-      a.href = mailto(`Session updates: ${chapter} chapter`,
-        "Parent/guardian name:\nChild's grade:\nBest email to reach you:\n");
-    }
-  });
-
 
   /* ------------------------------------------------------------------
-     TAP TO EXPAND (phones only): <details class="m-collapse"> sections
-     start closed on phones and are always open on larger screens.
+     TAP TO EXPAND (phones only). On larger screens everything is open.
+     - <details class="m-collapse">: lesson bullets.
+     - <section class="fold"> with an h2 and a .fold-body: long pages like
+       the privacy policy. The heading stays a heading; on phones it gets
+       a button inside it that opens and closes the section.
      ------------------------------------------------------------------ */
   (function () {
     const phone = matchMedia("(max-width: 600px)");
-    const all = () => document.querySelectorAll("details.m-collapse");
-    const apply = () => all().forEach((d) => {
-      d.open = !phone.matches;
-      const s = d.querySelector(":scope > summary");
-      if (s) phone.matches ? s.removeAttribute("tabindex") : s.setAttribute("tabindex", "-1");
-    });
-    // On larger screens the summary is just a heading: clicking it shouldn't collapse anything.
-    document.addEventListener("click", (e) => {
-      const s = e.target.closest("details.m-collapse > summary");
-      if (s && !phone.matches) e.preventDefault();
-    });
+    const folds = [...document.querySelectorAll(".fold")];
+    const setFold = (f, open) => {
+      f.querySelector(".fold-body").hidden = !open;
+      f.querySelector(".fold-btn").setAttribute("aria-expanded", open);
+    };
+    const apply = () => {
+      document.querySelectorAll("details.m-collapse").forEach((d) => { d.open = !phone.matches; });
+      folds.forEach((f) => {
+        const head = f.querySelector("h2"), btn = head.querySelector(".fold-btn");
+        if (phone.matches && !btn) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "fold-btn";
+          b.append(...head.childNodes);
+          b.addEventListener("click", () => setFold(f, b.getAttribute("aria-expanded") !== "true"));
+          head.append(b);
+          setFold(f, false);
+        } else if (!phone.matches && btn) {
+          setFold(f, true);
+          btn.replaceWith(...btn.childNodes);
+        }
+      });
+    };
     // A link to something inside a closed section (like #children) opens that section first.
     const openTarget = () => {
       const id = decodeURIComponent(location.hash.slice(1));
       const t = id && document.getElementById(id);
-      const d = t && t.closest("details");
-      if (d && !d.open) { d.open = true; t.scrollIntoView(); }
+      const f = t && t.closest(".fold");
+      if (f && f.querySelector(".fold-btn")) { setFold(f, true); t.scrollIntoView(); }
     };
     apply();
     phone.addEventListener("change", apply);
@@ -89,65 +86,38 @@
   // Mobile nav
   const toggle = document.querySelector(".nav-toggle");
   const nav = document.getElementById("site-nav");
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+  const setNav = (open) => {
+    nav.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", open);
-  });
-  const closeNav = () => { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", false); };
-  nav.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") closeNav();
+    toggle.querySelector(".sr-only").textContent = open ? "Close menu" : "Menu";
+  };
+  const isOpen = () => nav.classList.contains("open");
+  toggle.addEventListener("click", () => setNav(!isOpen()));
+  // Choosing a link or tapping anywhere outside the menu closes it.
+  document.addEventListener("click", (e) => {
+    if (isOpen() && !toggle.contains(e.target) && (!nav.contains(e.target) || e.target.closest("a"))) setNav(false);
   });
   // Escape closes the open phone menu and puts focus back on its button.
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && nav.classList.contains("open")) { closeNav(); toggle.focus(); }
+    if (e.key === "Escape" && isOpen()) { setNav(false); toggle.focus(); }
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
 
   /* ------------------------------------------------------------------
-     LOADER: shows the green YCN logo while the page loads and while
-     the browser goes to another page (forms, slides, other sites).
+     LOADER: shows the green YCN logo while the first page of a visit
+     loads. The script at the top of each page skips it when you move
+     between our own pages. Nothing is stored in the browser.
      ------------------------------------------------------------------ */
   (function () {
     const loader = document.getElementById("loader");
+    if (loader.hidden) return;
     const MIN_MS = 450;        // keep it up long enough to read as intentional, not a flicker
-    let safety;
-
-    const hide = () => { clearTimeout(safety); loader.classList.add("is-hidden"); };
-    const show = () => {
-      loader.classList.remove("is-hidden");
-      clearTimeout(safety);
-      safety = setTimeout(hide, 10000); // never leave someone stuck if a page doesn't open
-    };
-
-    // First page load
-    const finishFirstLoad = () => setTimeout(hide, Math.max(0, MIN_MS - performance.now()));
-    if (document.readyState === "complete") finishFirstLoad();
-    else window.addEventListener("load", finishFirstLoad);
+    const hide = () => loader.classList.add("is-hidden");
+    const finish = () => setTimeout(hide, Math.max(0, MIN_MS - performance.now()));
+    if (document.readyState === "complete") finish();
+    else window.addEventListener("load", finish);
     setTimeout(hide, 4000); // slow connection: show the page anyway
-
-    // Coming back with the Back/Forward buttons: no loader at all
-    const hideInstantly = () => {
-      loader.style.transition = "none";
-      hide();
-      requestAnimationFrame(() => requestAnimationFrame(() => { loader.style.transition = ""; }));
-    };
-    window.addEventListener("pageshow", (e) => { if (e.persisted) hideInstantly(); });
-
-    // Leaving for another page
-    document.addEventListener("click", (e) => {
-      const a = e.target.closest("a[href]");
-      if (!a || e.defaultPrevented) return;
-      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab / window
-      if (a.hasAttribute("download") || (a.target && a.target !== "_self")) return;
-      const url = new URL(a.href, location.href);
-      if (!/^https?:$/.test(url.protocol)) return;                                   // mailto:, tel:
-      if (url.origin === location.origin && url.pathname === location.pathname && url.hash) return; // same-page jump
-      e.preventDefault();
-      show();
-      // let the loader paint before the browser starts leaving
-      requestAnimationFrame(() => requestAnimationFrame(() => { location.href = url.href; }));
-    });
   })();
 
 })();

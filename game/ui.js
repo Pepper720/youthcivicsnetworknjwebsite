@@ -22,6 +22,7 @@
   const say = (msg) => { live.textContent = ""; setTimeout(() => (live.textContent = msg), 30); };
   function show(...nodes) {
     root.replaceChildren(...nodes);
+    if (root.querySelector(".g-status")) root.append(h("p", { class: "g-restart" }, h("button", { class: "g-link", type: "button", onclick: startOver }, "Start over")));
     const head = root.querySelector("h2, h3");
     if (head) { head.setAttribute("tabindex", "-1"); head.focus({ preventScroll: true }); }
     const top = document.getElementById("play").getBoundingClientRect().top + window.scrollY - 72;
@@ -40,17 +41,23 @@
       h("div", { class: "g-meters" }, TH.GROUPS.map((g) => {
         const v = G.happiness[g.id];
         return h("div", { class: "g-meter" },
-          h("span", { class: "g-meter-name" }, h("span", { "aria-hidden": "true" }, g.icon + " "), h("span", { class: "g-meter-label" }, g.name)),
+          h("span", { class: "g-meter-name" }, h("span", { class: "m-hide" }, g.name), h("span", { class: "m-show" }, g.short)),
           h("span", { class: "g-bar", role: "meter", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": v, "aria-label": `${g.name} happiness` },
             h("span", { class: "g-bar-fill" + (v < 35 ? " is-low" : v > 70 ? " is-high" : ""), style: `width:${v}%` })),
           h("span", { class: "g-meter-val" }, v));
       })));
   }
 
+  /* Which problem this screen is about */
+  const problem = (issue) => h("p", { class: "g-problem" }, issue.title);
+
+  function startOver() {
+    if (confirm("Start over? You'll lose your progress in this game.")) { say("Back to the start."); intro(); }
+  }
+
   function personCard(issue) {
-    const g = groupOf(issue.from);
     return h("div", { class: "g-request" },
-      h("p", { class: "g-request-from" }, h("span", { "aria-hidden": "true" }, g.icon + " "), issue.person, " · ", g.name),
+      h("p", { class: "g-request-from" }, issue.person, " · ", groupOf(issue.from).name),
       h("p", { class: "g-request-story" }, "“" + issue.story + "”"));
   }
 
@@ -69,24 +76,23 @@
   const costText = (c) => (c > 0 ? "Costs " + TH.money(c) : c < 0 ? "Earns " + TH.money(c) : "Free");
 
   function avatar(m) {
-    return h("span", { class: "g-avatar", style: `background:${m.color}`, "aria-hidden": "true" }, m.name[0]);
+    return h("span", { class: "g-avatar", style: `background:${m.color}${m.ink ? ";color:" + m.ink : ""}`, "aria-hidden": "true" }, m.name[0]);
   }
 
   /* ---------- screens ---------- */
   function intro() {
     show(h("div", { class: "g-card g-intro" },
-      h("p", { class: "kicker" }, "A YCN NJ civics game"),
       h("h2", null, "Welcome to the Lantern Hill town council!"),
       h("p", { class: "g-lede" }, "You were just elected to the council of Lantern Hill, a small town in New Jersey. Residents are bringing you their problems. Can you help them, keep the budget healthy, and win your council's votes?"),
       h("ol", { class: "g-how" },
         h("li", null, h("strong", null, "Figure out whose job it is."), " Some problems belong to the town. Others belong to the school board, the county, the state or the federal government."),
         h("li", null, h("strong", null, "Pick a plan."), " Every plan costs money and helps some people more than others."),
         h("li", null, h("strong", null, "Win the vote."), " You need 3 of 5 votes. Meet with council members, tweak your plan, then call the vote.")),
+      h("button", { class: "btn btn-pine g-start", type: "button", onclick: start }, "Start your first meeting"),
       h("h3", { class: "g-sub" }, "Meet your fellow council members"),
       h("div", { class: "g-council-intro" }, TH.COUNCIL.map((m) =>
         h("div", { class: "g-member-intro" }, avatar(m),
-          h("div", null, h("strong", null, m.name), h("span", { class: "g-motto" }, m.motto), h("p", null, m.about))))),
-      h("button", { class: "btn btn-pine g-start", type: "button", onclick: start }, "Start your first meeting →")));
+          h("div", null, h("strong", null, m.name), h("span", { class: "g-motto" }, m.motto), h("p", null, m.about)))))));
   }
 
   function start() {
@@ -106,7 +112,6 @@
   function whoseJob() {
     const { issue } = R;
     show(statusBar(), h("div", { class: "g-card" },
-      h("p", { class: "kicker" }, "New problem"),
       h("h2", null, issue.title),
       personCard(issue),
       h("h3", { class: "g-step" }, h("span", null, "Step 1"), "Whose job is it to fix this?"),
@@ -129,14 +134,14 @@
     say(verdict);
 
     const body = [statusBar(), h("div", { class: "g-card" },
-      h("p", { class: "kicker" }, issue.title),
-      h("h2", { class: correct ? "g-good" : "g-bad" }, h("span", { "aria-hidden": "true" }, correct ? "✓ " : "✗ "), verdict),
+      h("h2", { class: correct ? "g-good" : "g-bad" }, verdict),
+      problem(issue),
       h("p", { class: "g-explain" }, explain),
       kind === "other" ? otherOutcome(correct) : null,
       h("div", { class: "g-actions" },
         kind === "town"
-          ? h("button", { class: "btn btn-pine", type: "button", onclick: choosePlan }, "Choose a plan →")
-          : h("button", { class: "btn btn-pine", type: "button", onclick: finishOther }, "Next problem →")))];
+          ? h("button", { class: "btn btn-pine", type: "button", onclick: choosePlan }, "Choose a plan")
+          : h("button", { class: "btn btn-pine", type: "button", onclick: finishOther }, "Next problem")))];
     show(...body);
   }
 
@@ -159,8 +164,8 @@
   function choosePlan() {
     const { issue } = R;
     show(statusBar(), h("div", { class: "g-card" },
-      h("p", { class: "kicker" }, issue.title),
       h("h2", { class: "g-step" }, h("span", null, "Step 2"), "Pick a plan to bring to the council"),
+      problem(issue),
       personCard(issue),
       h("div", { class: "g-options" }, issue.options.map((o) => {
         const tooMuch = o.cost > G.budget;
@@ -171,7 +176,7 @@
       })),
       h("div", { class: "g-actions g-actions-tight" },
         h("button", { class: "g-link", type: "button", onclick: tableIt },
-          issue.options.every((o) => o.cost > G.budget) ? "The budget can't cover any plan. Set this problem aside →" : "Set this problem aside for now"))));
+          issue.options.every((o) => o.cost > G.budget) ? "The budget can't cover any plan. Set this problem aside" : "Set this problem aside for now"))));
   }
 
   function tableIt() {
@@ -182,12 +187,12 @@
     const g = groupOf(R.issue.from);
     say(`You set the problem aside. ${g.name} are disappointed.`);
     show(statusBar(), h("div", { class: "g-card" },
-      h("p", { class: "kicker" }, R.issue.title),
       h("h2", { class: "g-bad" }, "Problem set aside"),
+      problem(R.issue),
       h("p", { class: "g-explain" }, "Sometimes a council decides to wait, often because there isn't enough money. But the residents who asked for help are still waiting."),
       deltas(changes, 0),
       h("div", { class: "g-actions" }, h("button", { class: "btn btn-pine", type: "button", onclick: () => { G.round++; nextRound(); } },
-        G.round + 1 >= G.rounds.length ? "See your report card →" : "Next problem →"))));
+        G.round + 1 >= G.rounds.length ? "See your report card" : "Next problem"))));
   }
 
   function ctx() { return { budget: G.budget, talked: R.talked, amendment: R.amendment, issue: R.issue }; }
@@ -209,14 +214,14 @@
     });
 
     show(statusBar(), h("div", { class: "g-card" },
-      h("p", { class: "kicker" }, R.issue.title),
       h("h2", { class: "g-step" }, h("span", null, "Step 3"), "Win the council's vote"),
+      problem(R.issue),
       h("div", { class: "g-plan" },
         h("p", { class: "g-plan-label" }, "Your plan"),
         h("p", { class: "g-plan-title" }, R.option.title, R.amendment === "pilot" ? " (one-year pilot)" : ""),
         h("p", { class: "g-option-cost" + (plan.cost < 0 ? " is-earn" : "") }, costText(plan.cost)),
         effectChips(plan),
-        h("button", { class: "g-link", type: "button", onclick: choosePlan }, "← Pick a different plan")),
+        h("button", { class: "g-link", type: "button", onclick: choosePlan }, "Pick a different plan")),
       h("p", { class: "g-plan-label" }, "Change your plan? (optional)"),
       h("div", { class: "g-amends" }, amendBtns),
       h("div", { class: "g-council-head" },
@@ -228,7 +233,7 @@
       h("p", { class: "g-tally", "aria-live": "polite" },
         `Expected vote: ${tally.yes} yes, ${tally.no} no. You need 3 to pass.`),
       h("div", { class: "g-actions" },
-        h("button", { class: "btn btn-pine", type: "button", onclick: () => vote(plan) }, "Call the vote 🔔"))));
+        h("button", { class: "btn btn-pine", type: "button", onclick: () => vote(plan) }, "Call the vote"))));
   }
 
   function seat(v) {
@@ -268,9 +273,9 @@
         v.reasons[0] ? h("span", { class: "g-roll-why" }, " “" + v.reasons[0].text + "”") : null)));
 
     show(statusBar(), h("div", { class: "g-card" },
-      h("p", { class: "kicker" }, R.issue.title),
       h("h2", { class: tally.passed ? "g-good" : "g-bad" },
-        tally.passed ? `Passed, ${tally.yes} to ${tally.no}! 🎉` : `Didn't pass: ${tally.yes} to ${tally.no}`),
+        tally.passed ? `Passed, ${tally.yes} to ${tally.no}!` : `Didn't pass: ${tally.yes} to ${tally.no}`),
+      problem(R.issue),
       h("p", { class: "g-explain" }, tally.passed
         ? `The council approved “${R.option.title.toLowerCase()}.” A local law like this is called an ordinance.`
         : "A plan needs a majority, at least 3 of 5 votes, to pass."),
@@ -281,7 +286,7 @@
         canRetry ? h("button", { class: "btn btn-pine", type: "button", onclick: council }, "Revise your plan and try again") : null,
         canRetry ? h("button", { class: "g-link", type: "button", onclick: () => giveUp(plan) }, "Move on without a plan") : null,
         !canRetry ? h("button", { class: "btn btn-pine", type: "button", onclick: () => { G.round++; nextRound(); } },
-          G.round + 1 >= G.rounds.length ? "See your report card →" : "Next problem →") : null)));
+          G.round + 1 >= G.rounds.length ? "See your report card" : "Next problem") : null)));
   }
 
   function giveUp(plan) {
@@ -306,8 +311,7 @@
     say(`Game over. Your title: ${r.title}.`);
     const terms = Object.keys(TH.GLOSSARY).filter((t) => G.terms.has(t));
     show(h("div", { class: "g-card g-report" },
-      h("p", { class: "kicker" }, "Your civic report card"),
-      h("h2", null, r.title),
+      h("h2", null, `Your report card: ${r.title}`),
       h("p", { class: "g-lede" }, r.blurb),
       h("dl", { class: "g-stats" },
         h("div", null, h("dt", null, "Plans passed"), h("dd", null, `${r.passed} of ${r.total}`)),
@@ -317,7 +321,7 @@
       h("div", { class: "g-meters g-meters-final" }, TH.GROUPS.map((g) => {
         const v = G.happiness[g.id];
         return h("div", { class: "g-meter" },
-          h("span", { class: "g-meter-name" }, h("span", { "aria-hidden": "true" }, g.icon + " "), g.name),
+          h("span", { class: "g-meter-name" }, g.name),
           h("span", { class: "g-bar", role: "meter", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": v, "aria-label": `${g.name} happiness` },
             h("span", { class: "g-bar-fill" + (v < 35 ? " is-low" : v > 70 ? " is-high" : ""), style: `width:${v}%` })),
           h("span", { class: "g-meter-val" }, v));
@@ -333,24 +337,21 @@
   function nextSteps() {
     const link = (key) => (window.YCN && window.YCN.linkFor ? window.YCN.linkFor(key) : "/#join");
     return h("section", { class: "g-next", "aria-labelledby": "g-next-title" },
-      h("p", { class: "kicker" }, "Liked being on the council?"),
       h("h3", { id: "g-next-title" }, "Do civics for real with YCN"),
       h("p", { class: "g-next-lede" }, "Real towns make decisions just like Lantern Hill. Here's how you can be part of it."),
       h("div", { class: "g-next-paths" },
         h("article", { class: "g-next-path" },
-          h("p", { class: "g-next-for" }, "In grades 4–8?"),
-          h("h4", null, "Come to a YCN class"),
+          h("h4", null, "In grades 4–8? Come to a class"),
           h("p", null, "Join a monthly civics class near you, taught by high schoolers, with hands-on games and activities."),
           h("a", { class: "btn btn-light", href: "/#chapters" }, "Find a class near you")),
         h("article", { class: "g-next-path" },
-          h("p", { class: "g-next-for" }, "In high school?"),
-          h("h4", null, "Lead the way"),
-          h("p", null, "Start a YCN chapter in your town as a Local Chapter Leader, or join our Policy team."),
+          h("h4", null, "In high school? Join us"),
+          h("p", null, "Start a YCN chapter in your town as a Local Chapter Leader, or join our policy team."),
           h("div", { class: "g-next-actions" },
-            h("a", { class: "btn btn-light", href: link("lcl") }, "Become an LCL"),
-            h("a", { class: "btn btn-outline", href: link("policy") }, "Join the Policy team")))),
+            h("a", { class: "btn btn-light", href: link("lcl") }, "Lead a chapter"),
+            h("a", { class: "btn btn-outline", href: link("policy") }, "Join the policy team")))),
       h("p", { class: "g-next-teachers" }, "Teacher or parent? ",
-        h("a", { href: link("book") }, "Book a personalized YCN lesson for your class or group →")));
+        h("a", { href: link("book") }, "Book a personalized YCN lesson for your class or group")));
   }
 
   intro();

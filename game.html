@@ -44,14 +44,11 @@
   </div>
 </div>
 <script>
-  /* Back/Forward: skip the loader entirely */
+  /* The loader greets people arriving from elsewhere. Moving between our pages, and Back/Forward, skip it. */
   (function () {
     var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    if (nav && nav.type === "back_forward") {
-      var l = document.getElementById("loader");
-      l.style.transition = "none";
-      l.classList.add("is-hidden");
-    }
+    var fromHere = document.referrer.indexOf(location.origin + "/") === 0;
+    if (fromHere || (nav && nav.type === "back_forward")) document.getElementById("loader").hidden = true;
   })();
 </script>
 
@@ -64,14 +61,16 @@
       <span class="brand-state">New Jersey</span>
     </a>
     <nav class="site-switch" aria-label="YCN NJ programs">
-      <a href="/">Education</a>
+      <a href="/" aria-current="true">Education</a>
       <a href="policy.html">Policy</a>
     </nav>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <a href="/#curriculum">Lessons</a>
+      <a href="/#join">Lead a chapter</a>
+      <a href="/#venues">For venues</a>
       <a href="team.html">Team</a>
       <a class="nav-cta" href="/#chapters">Find a class</a>
     </nav>
@@ -82,7 +81,6 @@
 
   <section class="team-hero game-hero">
     <div class="wrap">
-      <p class="kicker">A YCN NJ civics game</p>
       <h1>Town Hall</h1>
       <p class="lede">Join the council of a New Jersey town, figure out whose job each problem is, and win the votes to get things done.</p>
     </div>
@@ -102,11 +100,39 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <img src="assets/logo-wordmark.png" alt="Youth Civics Network" width="230" height="51">
-    <p>YCN NJ is a student-run, nonpartisan organization. We never promote any political party or ideology. Fiscally sponsored by Hack Club, a 501(c)(3) nonprofit.</p>
-    <p class="footer-links"><a href="/">YCN NJ Education</a> · <a href="policy.html">YCN NJ Policy</a> · <a href="team.html">Meet the team</a> · <a href="game.html">Town Hall game</a> · <a href="privacy.html">Privacy policy</a></p>
+    <div class="footer-top">
+      <div class="footer-about">
+        <img src="assets/logo-wordmark.png" alt="Youth Civics Network" width="230" height="51">
+        <p>YCN NJ is a student-run, nonpartisan organization. We never promote any political party or ideology. Fiscally sponsored by Hack Club, a <span class="nowrap">501(c)(3)</span> nonprofit.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h2>For families</h2>
+          <ul>
+            <li><a href="/#chapters">Find a class</a></li>
+            <li><a href="/#curriculum">Lessons</a></li>
+            <li><a href="game.html">Town Hall game</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Get involved</h2>
+          <ul>
+            <li><a href="/#join">Lead a chapter</a></li>
+            <li><a href="policy.html">Policy team</a></li>
+            <li><a href="/#venues">Host or book a class</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>YCN NJ</h2>
+          <ul>
+            <li><a href="team.html">Our team</a></li>
+            <li><a href="/#contact">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
     <p class="footer-small">© <span id="year">2026</span> Youth Civics Network New Jersey</p>
-    <p class="footer-small footer-credit">Header photo: New Jersey State House by <a href="https://commons.wikimedia.org/wiki/File:New_Jersey_State_House_-_2_(55141979306).jpg">Ajay Suresh</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
 </footer>
 

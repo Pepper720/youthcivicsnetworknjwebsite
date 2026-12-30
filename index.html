@@ -43,14 +43,11 @@
   </div>
 </div>
 <script>
-  /* Back/Forward: skip the loader entirely */
+  /* The loader greets people arriving from elsewhere. Moving between our pages, and Back/Forward, skip it. */
   (function () {
     var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
-    if (nav && nav.type === "back_forward") {
-      var l = document.getElementById("loader");
-      l.style.transition = "none";
-      l.classList.add("is-hidden");
-    }
+    var fromHere = document.referrer.indexOf(location.origin + "/") === 0;
+    if (fromHere || (nav && nav.type === "back_forward")) document.getElementById("loader").hidden = true;
   })();
 </script>
 
@@ -66,17 +63,15 @@
       <a href="/" aria-current="page">Education</a>
       <a href="policy.html">Policy</a>
     </nav>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only">Menu</span><span class="bar"></span><span class="bar"></span><span class="bar"></span>
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <a href="#about">About</a>
-      <a href="#chapters">Chapters</a>
-      <a href="#calendar">Calendar</a>
       <a href="#curriculum">Lessons</a>
+      <a href="#join">Lead a chapter</a>
       <a href="#venues">For venues</a>
       <a href="team.html">Team</a>
-      <a class="nav-cta" href="#join">Get involved</a>
+      <a class="nav-cta" href="#chapters">Find a class</a>
     </nav>
   </div>
 </header>
@@ -87,269 +82,236 @@
   <section class="hero">
     <div class="wrap hero-inner">
       <h1>Civics for kids,<br>taught by teens.</h1>
-      <p class="lede">We're high schoolers who teach fun, nonpartisan civics lessons to New Jersey's 4th–8th graders. Our lessons happen once a month at libraries, schools and rec centers near you.</p>
+      <p class="lede">We're high schoolers who teach fun, nonpartisan civics lessons to New Jersey's 4th–8th graders, once a month at libraries, schools and rec centers. We're the New Jersey branch of the national <a href="https://youthcivicsnetwork.org">Youth Civics Network</a>.</p>
       <div class="hero-ctas">
-        <a class="btn btn-light" href="#chapters">Find a session</a>
+        <a class="btn btn-accent" href="#chapters">Find a class near you</a>
         <a class="btn btn-outline" href="#join">Lead a chapter</a>
-        <a class="btn btn-accent" href="game.html"><span>Play <span class="m-hide">our civics </span><span class="m-show">the </span>game</span></a>
       </div>
-      <p class="hero-secondary"><a class="btn btn-ghost" href="#host">Host us at your venue</a></p>
+      <p class="hero-links"><a href="game.html">Play Town Hall, our civics game</a> <a href="#venues">Host us at your venue</a></p>
     </div>
   </section>
 
-  <!-- WHO WE ARE -->
-  <section id="about" class="section">
-    <div class="wrap narrow center">
-      <div>
-        <p class="kicker">Who we are</p>
-        <h2>Bringing civic engagement to every community.</h2>
-        <p>Youth Civics Network NJ is the New Jersey branch of the national <a href="https://youthcivicsnetwork.org">Youth Civics Network</a>. Our mission is to make civics <strong>nonpartisan, digestible, and genuinely enjoyable</strong> for elementary and middle schoolers.</p>
-        <p>Everything we do is planned, designed, built and taught by high schoolers. Students run every part of it, from statewide planning down to each local chapter.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CHAPTERS -->
-  <section id="chapters" class="section section-pine">
+  <!-- CLASSES: one row per place. Dates, addresses and links come from Google Calendar (script at the bottom). -->
+  <section id="chapters" class="section">
     <div class="wrap">
-      <p class="kicker">Find a chapter</p>
-      <h2>Chapters across New Jersey</h2>
-      <p class="section-lede">Each chapter is run by a Local Chapter Leader (LCL), a high schooler from that community, and meets once a month. <span class="m-hide">Upcoming class dates below come straight from our calendar. </span>Get updates to hear about new dates.</p>
-      <!-- Chapter cards. Chapters with a class on the calendar show as cards (soonest first);
-           the rest are listed in one "Also coming soon" line. Both update from the calendar. -->
-      <div class="chapters" id="chapter-grid">
-        <article class="chapter" data-card="Flagship" data-venue="Summit Area YMCA">
-          <h3>Flagship</h3>
-          <p class="chapter-venue">Summit Area YMCA</p>
-          <details class="chapter-towns"><summary>Serving 8 nearby towns</summary><p>Berkeley Heights, Gillette, Millburn, New Providence, Short Hills, Springfield, Stirling and Summit</p></details>
-          <p class="chapter-next">Dates coming soon</p>
-          <div class="chapter-links"></div>
-        </article>
-        <article class="chapter" data-card="Chatham" data-venue="Library of the Chathams">
-          <h3>Chatham</h3>
-          <p class="chapter-venue">Library of the Chathams</p>
-          <p class="chapter-next">Dates coming soon</p>
-          <p class="chapter-note">No Registration Needed!</p>
-          <div class="chapter-links"></div>
-        </article>
-        <article class="chapter" data-card="Bridgeton" data-venue="Bridgeton Free Public Library, South Jersey">
-          <h3>Bridgeton</h3>
-          <p class="chapter-venue">Bridgeton Free Public Library · South Jersey</p>
-          <p class="chapter-next">Dates coming soon</p>
-          <p class="chapter-note">No Registration Needed!</p>
-          <div class="chapter-links"></div>
-        </article>
-        <article class="chapter" data-card="Westfield" data-venue="Westfield Memorial Library">
-          <h3>Westfield</h3>
-          <p class="chapter-venue">Westfield Memorial Library</p>
-          <p class="chapter-next">Dates coming soon</p>
-          <p class="chapter-note">No Registration Needed!</p>
-          <div class="chapter-links"></div>
-        </article>
-        <article class="chapter" data-card="Montgomery" data-venue="Somerset County Library – Montgomery">
-          <h3>Montgomery</h3>
-          <p class="chapter-venue">Somerset County Library – Montgomery</p>
-          <p class="chapter-next">Dates coming soon</p>
-          <p class="chapter-note">No Registration Needed!</p>
-          <div class="chapter-links"></div>
-        </article>
-        <article class="chapter" data-card="Ridgewood" data-venue="">
-          <h3>Ridgewood</h3>
-          <p class="chapter-venue">Venue in planning</p>
-          <p class="chapter-next">Dates coming soon</p>
-          <div class="chapter-links"></div>
-        </article>
-        <article class="chapter" data-card="Virtual" data-venue="Online on Google Meet, open across NJ">
-          <h3>Virtual <span class="new">New</span></h3>
-          <p class="chapter-venue">Online on Google Meet, open across NJ</p>
-          <p class="chapter-next">Dates coming soon</p>
-          <p class="chapter-note">Registration required</p>
-          <div class="chapter-links"></div>
-        </article>
+      <div class="section-head">
+        <h2>Classes near you</h2>
+        <p class="section-lede">For grades 4–8, about once a month in each place. Here's what's next at each of our chapters.</p>
       </div>
-      <div class="chapters-soon" id="chapters-soon" hidden></div>
-      <div class="chapters-foot">
-        <a class="btn btn-light" data-link="updates" href="#">Get updates for your chapter</a>
-        <p>No chapter near you? <a href="#join">Start one →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- UPCOMING SESSIONS (Google Calendar) -->
-  <section id="calendar" class="section section-khaki">
-    <div class="wrap">
-      <div class="cal-head">
-        <div>
-          <p class="kicker">Calendar</p>
-          <h2>Upcoming sessions</h2>
-        </div>
-        <a class="btn btn-outline-pine cal-subscribe" id="cal-subscribe" href="#" hidden>Add to my Google Calendar</a>
-      </div>
-      <div class="cal-filters" id="cal-filters" role="group" aria-label="Filter by chapter" hidden></div>
-      <ol class="cal-list" id="cal-list" aria-live="polite"></ol>
-      <div class="cal-empty" id="cal-empty">
-        <p><strong>Session dates are coming soon.</strong> Sign up under your chapter above and we'll let you know as soon as they're set.</p>
-        <a class="btn btn-pine" href="#chapters">Get session updates</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- GET INVOLVED: STUDENTS & FAMILIES -->
-  <section id="join" class="section">
-    <div class="wrap">
-      <p class="kicker">For students &amp; families</p>
-      <h2>Three ways to join</h2>
-      <div class="paths">
-        <article class="path">
-          <p class="path-for">For families &amp; students in grades 4–8</p>
-          <h3>Join a local chapter</h3>
-          <p>Sign your kid up for monthly civics classes near you.<span class="m-hide"> Pick the closest chapter and we'll send you session dates as soon as they're set.</span></p>
-          <a class="btn btn-pine" href="#chapters">Find a chapter</a>
-        </article>
-        <article class="path path-featured">
-          <p class="path-for">For high schoolers</p>
-          <h3>Start a chapter</h3>
-          <p>Become a Local Chapter Leader and bring YCN to your town. <span class="m-hide">You'll teach our ready-made lessons once a month and find a local venue to host them. </span>We'll support you the whole way.</p>
-          <a class="btn btn-light" data-link="lcl" href="#">LCL interest form</a>
-        </article>
-        <article class="path">
-          <p class="path-for">For high schoolers</p>
-          <h3>Join the policy department <span class="new">New</span></h3>
-          <p>Our newest state-level team. High schoolers research New Jersey policy, teach it, and advocate for stronger civic education with school boards, town councils and lawmakers.</p>
-          <div class="path-actions">
-            <a class="btn btn-pine" data-link="policy" href="#">Apply to the policy team</a>
-            <a class="btn btn-outline-pine" href="policy.html">Explore YCN NJ Policy →</a>
+      <p class="class-alert" id="class-alert" role="status" hidden></p>
+      <noscript><p class="class-alert">Class dates need JavaScript to load here. <a href="https://calendar.google.com/calendar/embed?src=d98ef907b066608b09fb4033afd51937bbfe2a3187cd6f5dd4a90e988fcc77f5%40group.calendar.google.com&amp;ctz=America%2FNew_York">See them on Google Calendar</a>.</p></noscript>
+      <ul class="class-list" id="calendar">
+        <li class="class-row" data-card="Flagship" data-venue="Summit Area YMCA">
+          <p class="class-when">Date coming soon</p>
+          <div class="class-where">
+            <h3>Flagship · Summit Area YMCA</h3>
+            <p class="class-towns">Serving Berkeley Heights, Gillette, Millburn, New Providence, Short Hills, Springfield, Stirling and Summit</p>
           </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- GET INVOLVED: VENUES & ORGANIZATIONS -->
-  <section id="venues" class="section section-khaki">
-    <div class="wrap">
-      <p class="kicker">For venues &amp; organizations</p>
-      <h2>Bring YCN to your community</h2>
-      <div class="venue-ways">
-        <article id="host" class="venue">
-          <p class="path-for">Libraries, schools, rec centers &amp; more</p>
-          <h3>Host a monthly class</h3>
-          <p>Finding meeting space is our biggest need right now. If you run a library, school, church, YMCA, rec department or community center in New Jersey, we'd love to bring a monthly class to your space.<span class="m-hide"> Tell us your preferred days and times and we'll take it from there.</span></p>
-          <a class="btn btn-pine" data-link="host" href="#">Offer a space</a>
-        </article>
-        <article id="book" class="venue venue-book">
-          <p class="path-for">Teachers, scout troops &amp; community groups</p>
-          <h3>Book a personalized lesson</h3>
-          <p>Book us for a personalized lesson or civics experience designed around your group.</p>
-          <a class="btn btn-pine" data-link="book" href="#">Book us</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CURRICULUM: LESSON LIBRARY -->
-  <section id="curriculum" class="section">
-    <div class="wrap">
-      <div class="lessons-head">
-        <div>
-          <p class="kicker">Our lessons · Modules 1–4 · January–April</p>
-          <h2>Big ideas, made simple.</h2>
-          <p class="section-lede">Every lesson mixes a warm-up, a short lesson, and a game or hands-on activity, and outside reviewers check each one to make sure it stays nonpartisan.<span class="m-hide"> Take a look at the real slides.</span></p>
+          <div class="class-act">
+          </div>
+        </li>
+        <li class="class-row" data-card="Chatham" data-venue="Library of the Chathams">
+          <p class="class-when">Date coming soon</p>
+          <div class="class-where">
+            <h3>Chatham</h3>
+            <p class="class-venue">Library of the Chathams</p>
+          </div>
+          <div class="class-act">
+            <p class="class-note">No Registration Needed!</p>
+          </div>
+        </li>
+        <li class="class-row" data-card="Bridgeton" data-venue="Bridgeton Free Public Library">
+          <p class="class-when">Date coming soon</p>
+          <div class="class-where">
+            <h3>Bridgeton</h3>
+            <p class="class-venue">Bridgeton Free Public Library, South Jersey</p>
+          </div>
+          <div class="class-act">
+            <p class="class-note">No Registration Needed!</p>
+          </div>
+        </li>
+        <li class="class-row" data-card="Westfield" data-venue="Westfield Memorial Library">
+          <p class="class-when">Date coming soon</p>
+          <div class="class-where">
+            <h3>Westfield</h3>
+            <p class="class-venue">Westfield Memorial Library</p>
+          </div>
+          <div class="class-act">
+            <p class="class-note">No Registration Needed!</p>
+          </div>
+        </li>
+        <li class="class-row" data-card="Montgomery" data-venue="Somerset County Library – Montgomery">
+          <p class="class-when">Date coming soon</p>
+          <div class="class-where">
+            <h3>Montgomery</h3>
+            <p class="class-venue">Somerset County Library – Montgomery</p>
+          </div>
+          <div class="class-act">
+            <p class="class-note">No Registration Needed!</p>
+          </div>
+        </li>
+        <li class="class-row" data-card="Ridgewood" data-venue="">
+          <p class="class-when">Date coming soon</p>
+          <div class="class-where">
+            <h3>Ridgewood</h3>
+            <p class="class-venue">Venue in planning</p>
+          </div>
+          <div class="class-act">
+          </div>
+        </li>
+        <li class="class-row" data-card="Virtual" data-venue="">
+          <p class="class-when">Date coming soon</p>
+          <div class="class-where">
+            <h3>Virtual</h3>
+            <p class="class-venue">Online on Google Meet, open across NJ</p>
+          </div>
+          <div class="class-act">
+            <p class="class-note">Registration required</p>
+          </div>
+        </li>
+      </ul>
+      <div class="class-foot">
+        <div class="class-about">
+          <h3>What a class is like</h3>
+          <p>Every class mixes a warm-up, a short lesson, and a game or hands-on activity. High schoolers plan and teach it, and outside reviewers check each lesson to make sure it stays nonpartisan.</p>
+        </div>
+        <div class="class-more">
+          <div class="class-btns">
+            <a class="btn btn-pine" data-link="updates" href="#">Get class updates</a>
+            <a class="btn btn-outline-pine" id="cal-subscribe" href="#" hidden>Add to Google Calendar</a>
+          </div>
+          <p>No class near you? High schoolers can <a href="#join">start a chapter</a>.</p>
         </div>
       </div>
-      <p class="swipe-hint" aria-hidden="true">Swipe to see all 4 lessons →</p>
+    </div>
+  </section>
+
+  <!-- LESSONS + GAME -->
+  <section id="curriculum" class="section section-khaki">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What kids learn</h2>
+        <p class="section-lede">Four lessons, taught January through April. You can look through the slides for each one.</p>
+      </div>
+      <p class="swipe-hint" aria-hidden="true">Swipe to see all 4 lessons</p>
       <div class="lessons" role="region" aria-label="Lesson modules" tabindex="0">
-        <article class="lesson">
-          <a class="lesson-cover" href="https://docs.google.com/presentation/d/1Qm0e9-VNG9p6v-scSZbDwmAqhFWWoLM4d59qS54KIQ8/preview" aria-label="Module 1 Sharing Power, open the slides">
-            <span class="lesson-module">Module</span>
-            <span class="lesson-num">1</span>
+        <article class="lesson" id="module-1">
+          <div class="lesson-cover">
+            <span class="lesson-module">Module 1</span>
             <span class="lesson-cover-title">Sharing Power</span>
-            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" aria-hidden="true" width="40" height="28">
-          </a>
+          </div>
           <div class="lesson-body">
             <h3>How NJ and the Federal Government Share Power</h3>
             <details class="m-collapse lesson-more" open><summary>What’s inside</summary><ul class="lesson-points"><li>Why the U.S. Constitution works like a Little League rulebook</li><li>Which powers are federal, shared, or New Jersey's own</li><li>The Supremacy Clause and checks and balances</li></ul></details>
-            <p class="lesson-highlight"><span>Activity</span>Turn a federal rule into a New Jersey law</p>
+            <p class="lesson-highlight"><strong>Activity:</strong> Turn a federal rule into a New Jersey law</p>
             <div class="lesson-foot">
-              <a class="lesson-link" href="https://docs.google.com/presentation/d/1Qm0e9-VNG9p6v-scSZbDwmAqhFWWoLM4d59qS54KIQ8/preview">View the slides →</a>
+              <a class="lesson-link" href="https://docs.google.com/presentation/d/1Qm0e9-VNG9p6v-scSZbDwmAqhFWWoLM4d59qS54KIQ8/preview">View the slides<span class="sr-only"> for Module 1</span></a>
               <span class="lesson-count">13 slides</span>
             </div>
           </div>
         </article>
-        <article class="lesson">
-          <a class="lesson-cover" href="https://docs.google.com/presentation/d/1qfoLdY7KNH96_mXF5sTm3n5KdBP9kraHb0bwQmJl42Q/preview" aria-label="Module 2 State Politics, open the slides">
-            <span class="lesson-module">Module</span>
-            <span class="lesson-num">2</span>
+        <article class="lesson" id="module-2">
+          <div class="lesson-cover">
+            <span class="lesson-module">Module 2</span>
             <span class="lesson-cover-title">State Politics</span>
-            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" aria-hidden="true" width="40" height="28">
-          </a>
+          </div>
           <div class="lesson-body">
             <h3>New Jersey State Politics</h3>
             <details class="m-collapse lesson-more" open><summary>What’s inside</summary><ul class="lesson-points"><li>The Governor's powers and three kinds of veto</li><li>120 lawmakers, 7 justices, and how they work together</li><li>Statewide issues: school funding, transit, and the Jersey Shore</li></ul></details>
-            <p class="lesson-highlight"><span>Activity</span>Each group is a NJ town that has to solve a problem</p>
+            <p class="lesson-highlight"><strong>Activity:</strong> Each group is a NJ town that has to solve a problem</p>
             <div class="lesson-foot">
-              <a class="lesson-link" href="https://docs.google.com/presentation/d/1qfoLdY7KNH96_mXF5sTm3n5KdBP9kraHb0bwQmJl42Q/preview">View the slides →</a>
+              <a class="lesson-link" href="https://docs.google.com/presentation/d/1qfoLdY7KNH96_mXF5sTm3n5KdBP9kraHb0bwQmJl42Q/preview">View the slides<span class="sr-only"> for Module 2</span></a>
               <span class="lesson-count">13 slides</span>
             </div>
           </div>
         </article>
-        <article class="lesson">
-          <a class="lesson-cover" href="https://docs.google.com/presentation/d/18bCicvPmDUVmZYI70X1BzQDOR6buhZXzpMTLEhduoZc/preview" aria-label="Module 3 Local Politics, open the slides">
-            <span class="lesson-module">Module</span>
-            <span class="lesson-num">3</span>
+        <article class="lesson" id="module-3">
+          <div class="lesson-cover">
+            <span class="lesson-module">Module 3</span>
             <span class="lesson-cover-title">Local Politics</span>
-            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" aria-hidden="true" width="40" height="28">
-          </a>
+          </div>
           <div class="lesson-body">
             <h3>Local Politics in New Jersey</h3>
             <details class="m-collapse lesson-more" open><summary>What’s inside</summary><ul class="lesson-points"><li>21 counties, 564 municipalities, and Home Rule</li><li>Mayors, town councils, and school boards</li><li>How police, zoning, public works, and ordinances shape your day</li></ul></details>
-            <p class="lesson-highlight"><span>Spotlight</span>Who decides what gets built on an empty lot?</p>
+            <p class="lesson-highlight"><strong>Spotlight:</strong> Who decides what gets built on an empty lot?</p>
             <div class="lesson-foot">
-              <a class="lesson-link" href="https://docs.google.com/presentation/d/18bCicvPmDUVmZYI70X1BzQDOR6buhZXzpMTLEhduoZc/preview">View the slides →</a>
+              <a class="lesson-link" href="https://docs.google.com/presentation/d/18bCicvPmDUVmZYI70X1BzQDOR6buhZXzpMTLEhduoZc/preview">View the slides<span class="sr-only"> for Module 3</span></a>
               <span class="lesson-count">12 slides</span>
             </div>
           </div>
         </article>
-        <article class="lesson">
-          <a class="lesson-cover" href="https://docs.google.com/presentation/d/1ap6_3jJOpULlMj0e_EJDKfo0nB5_kX8_IDLLpUq8mH8/preview" aria-label="Module 4 Elections &amp; Voting, open the slides">
-            <span class="lesson-module">Module</span>
-            <span class="lesson-num">4</span>
+        <article class="lesson" id="module-4">
+          <div class="lesson-cover">
+            <span class="lesson-module">Module 4</span>
             <span class="lesson-cover-title">Elections &amp; Voting</span>
-            <img class="lesson-mark" src="assets/logo-ycn.png" alt="" aria-hidden="true" width="40" height="28">
-          </a>
+          </div>
           <div class="lesson-body">
             <h3>How Elections and Voting Work</h3>
             <details class="m-collapse lesson-more" open><summary>What’s inside</summary><ul class="lesson-points"><li>Registering at 17 and voting at 18 in New Jersey</li><li>The Electoral College: 538 electors, 270 to win</li><li>What happens if no one reaches 270</li></ul></details>
-            <p class="lesson-highlight"><span>Games</span>A Blooket quiz and a “pizza or pasta” mini Electoral College</p>
+            <p class="lesson-highlight"><strong>Games:</strong> A Blooket quiz and a “pizza or pasta” mini Electoral College</p>
             <div class="lesson-foot">
-              <a class="lesson-link" href="https://docs.google.com/presentation/d/1ap6_3jJOpULlMj0e_EJDKfo0nB5_kX8_IDLLpUq8mH8/preview">View the slides →</a>
+              <a class="lesson-link" href="https://docs.google.com/presentation/d/1ap6_3jJOpULlMj0e_EJDKfo0nB5_kX8_IDLLpUq8mH8/preview">View the slides<span class="sr-only"> for Module 4</span></a>
               <span class="lesson-count">13 slides</span>
             </div>
           </div>
         </article>
       </div>
 
-      <div class="game-promo">
+      <div class="game-promo" id="town-hall">
         <div>
-          <p class="kicker">New · Play at home or in class</p>
-          <h2>Town Hall: the YCN civics game</h2>
-          <p>Join the council of a New Jersey town. Figure out whose job each problem is, pick a plan, and win the votes to get it done.</p>
-          <a class="btn btn-light" href="game.html">Play Town Hall →</a>
+          <h3>Town Hall: the YCN civics game</h3>
+          <p>Join the council of a New Jersey town. Figure out whose job each problem is, pick a plan that fits the budget, and win 3 of 5 votes to get it done. Play it at home or in class.</p>
         </div>
-        <ol class="game-promo-steps" aria-label="How Town Hall works">
-          <li><span>1</span>Whose job is it?</li>
-          <li><span>2</span>Pick a plan that fits the budget</li>
-          <li><span>3</span>Win 3 of 5 council votes</li>
-        </ol>
+        <a class="btn btn-accent" href="game.html">Play Town Hall</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGH SCHOOLERS -->
+  <section id="join" class="section">
+    <div class="wrap">
+      <h2>For high schoolers</h2>
+      <div class="join-policy">
+        <article class="path path-featured join-main">
+          <h3>Start a chapter</h3>
+          <p>Become a Local Chapter Leader and bring YCN to your town. You'll teach our <a href="#curriculum">ready-made lessons</a> once a month and find a local venue to host them. We'll support you the whole way.</p>
+          <a class="btn btn-light" data-link="lcl" href="#">Apply to lead a chapter</a>
+        </article>
+        <article class="path join-side">
+          <h3>Join the policy team</h3>
+          <p>Our newest state-level team. High schoolers research New Jersey policy, teach it, and advocate for stronger civic education with school boards, town councils and lawmakers.</p>
+          <div class="path-actions">
+            <a class="btn btn-pine" data-link="policy" href="#">Apply to the policy team</a>
+            <a class="text-link" href="policy.html">About YCN NJ Policy</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VENUES & GROUPS -->
+  <section id="venues" class="section section-khaki">
+    <div class="wrap">
+      <h2>For venues and groups</h2>
+      <div class="venue-ways">
+        <article id="host" class="venue">
+          <h3>Host a monthly class</h3>
+          <p>Finding meeting space is our biggest need right now. If you run a library, school, church, YMCA, rec department or community center in New Jersey, we'd love to bring a monthly class to your space.<span class="m-hide"> Tell us your preferred days and times and we'll take it from there.</span></p>
+          <a class="btn btn-pine" data-link="host" href="#">Offer a space</a>
+        </article>
+        <article id="book" class="venue">
+          <h3>Book a personalized lesson</h3>
+          <p>For teachers, scout troops and community groups: a lesson or civics experience designed around your group.</p>
+          <a class="btn btn-outline-pine" data-link="book" href="#">Book a lesson</a>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- PARTNERS -->
-  <section id="partners" class="section section-khaki">
+  <section id="partners" class="section">
     <div class="wrap">
-      <p class="kicker">Partners &amp; sponsors</p>
-      <h2>In good company</h2>
+      <h2>Partners</h2>
       <div class="partners">
         <article class="partner">
           <h3>RevolutionNJ</h3>
@@ -357,12 +319,12 @@
         </article>
         <article class="partner">
           <h3>Hack Club</h3>
-          <p>Our fiscal sponsor. YCN NJ is covered by Hack Club's 501(c)(3) nonprofit status.</p>
+          <p>Our fiscal sponsor. YCN NJ is covered by Hack Club's <span class="nowrap">501(c)(3)</span> nonprofit status.</p>
         </article>
         <article class="partner">
           <h3>Youth Civics Network</h3>
           <p>Our national organization. Its state-based, student-run branches bring civics to kids across the country.</p>
-          <a href="https://youthcivicsnetwork.org">youthcivicsnetwork.org →</a>
+          <a href="https://youthcivicsnetwork.org">youthcivicsnetwork.org</a>
         </article>
       </div>
     </div>
@@ -372,8 +334,7 @@
   <section id="contact" class="section section-pine contact">
     <div class="wrap contact-inner">
       <div>
-        <p class="kicker">Contact</p>
-        <h2>Questions? Say hi.</h2>
+        <h2>Contact us</h2>
         <p>Parents, teachers, librarians and students: we'd love to hear from you.</p>
       </div>
       <a class="contact-email" href="mailto:youthcivicsnetworknj@gmail.com">youthcivicsnetworknj@gmail.com</a>
@@ -384,9 +345,38 @@
 
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <img src="assets/logo-wordmark.png" alt="Youth Civics Network" width="230" height="51">
-    <p>YCN NJ is a student-run, nonpartisan organization. We never promote any political party or ideology. Fiscally sponsored by Hack Club, a 501(c)(3) nonprofit.</p>
-    <p class="footer-links"><a href="/">YCN NJ Education</a> · <a href="policy.html">YCN NJ Policy</a> · <a href="team.html">Meet the team</a> · <a href="game.html">Town Hall game</a> · <a href="privacy.html">Privacy policy</a></p>
+    <div class="footer-top">
+      <div class="footer-about">
+        <img src="assets/logo-wordmark.png" alt="Youth Civics Network" width="230" height="51">
+        <p>YCN NJ is a student-run, nonpartisan organization. We never promote any political party or ideology. Fiscally sponsored by Hack Club, a <span class="nowrap">501(c)(3)</span> nonprofit.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <div>
+          <h2>For families</h2>
+          <ul>
+            <li><a href="#chapters">Find a class</a></li>
+            <li><a href="#curriculum">Lessons</a></li>
+            <li><a href="game.html">Town Hall game</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Get involved</h2>
+          <ul>
+            <li><a href="#join">Lead a chapter</a></li>
+            <li><a href="policy.html">Policy team</a></li>
+            <li><a href="#venues">Host or book a class</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>YCN NJ</h2>
+          <ul>
+            <li><a href="team.html">Our team</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
     <p class="footer-small">© <span id="year">2026</span> Youth Civics Network New Jersey</p>
     <p class="footer-small footer-credit">Header photo: New Jersey State House by <a href="https://commons.wikimedia.org/wiki/File:New_Jersey_State_House_-_2_(55141979306).jpg">Ajay Suresh</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
   </div>
@@ -395,24 +385,25 @@
 <script src="site.js"></script>
 <script>
   /* ------------------------------------------------------------------
-     UPCOMING SESSIONS: reads a PUBLIC Google Calendar and shows the
-     next events in the site's own style. Edits to the calendar show up
-     the next time someone loads the page.
+     CLASSES: reads a PUBLIC Google Calendar and fills in each place's
+     next class. Edits to the calendar show up the next time someone
+     loads the page.
      - CALENDAR_ID: Google Calendar → Settings → your calendar →
        "Integrate calendar" → Calendar ID.
      - CALENDAR_API_KEY: a Google Calendar API key (restrict it to your
        site's domain and to the Calendar API).
-     Each event is matched to a chapter (for its tag, the filter buttons
-     and the "Next class" line on that chapter's card) by the words in
+     Each event is matched to a chapter's row by the words in
      CHAPTER_MATCH appearing in the event's title or location. A title
-     starting with a chapter name and a colon ("Chatham: Module 2") works too.
+     starting with a chapter name and a colon ("Chatham: Module 2") works
+     too. An event that matches no row gets a row of its own.
+     Only each place's next class shows; once it passes, the one after
+     it takes over.
      Online classes never show their Google Meet link here: they show
      "Register to join", linking to the sign-up form (LINKS.register in
      site.js), which emails the Meet link to registered families.
      ------------------------------------------------------------------ */
   const CALENDAR_ID = "d98ef907b066608b09fb4033afd51937bbfe2a3187cd6f5dd4a90e988fcc77f5@group.calendar.google.com";
   const CALENDAR_API_KEY = "AIzaSyDAtLO85M965_TOrJoGvgLNtgIAP9vTZVk";
-  const CALENDAR_MAX = 8;
 
   const CHAPTER_MATCH = {
     "Flagship": ["Flagship", "Summit Area YMCA", "Summit YMCA", "New Providence", "Summit"],
@@ -424,6 +415,9 @@
     "Virtual": ["Virtual", "Virtrual", "Google Meet"],
   };
 
+  /* "Module 2" in an event title becomes this lesson's name, linked to its card. */
+  const MODULES = { 1: "Sharing Power", 2: "State Politics", 3: "Local Politics", 4: "Elections & Voting" };
+
   /* "Event details" links for specific classes, like a library's event page.
      Key: chapter name + the class date (YYYY-MM-DD). You can also paste a
      link into the event's description in Google Calendar instead. */
@@ -431,19 +425,26 @@
     "Chatham 2027-01-16": "https://chathamlibrary.librarycalendar.com/node/47234",
   };
 
-  (async function loadCalendar() {
-    const list = document.getElementById("cal-list");
-    const empty = document.getElementById("cal-empty");
-    const filters = document.getElementById("cal-filters");
+  (async function loadClasses() {
+    const list = document.getElementById("calendar");
+    const alertBox = document.getElementById("class-alert");
     const sub = document.getElementById("cal-subscribe");
-    if (!CALENDAR_ID || !CALENDAR_API_KEY) return;
+    const rows = [...list.querySelectorAll(".class-row")];
+    const el = (tag, cls, text) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    };
+    const link = (href, text, cls) => Object.assign(el("a", cls, text), { href });
+    const setAll = (text) => rows.forEach((r) => { r.querySelector(".class-when").textContent = text; });
+
     sub.href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(CALENDAR_ID);
     sub.hidden = false;
-    empty.hidden = true;
-    list.innerHTML = '<li class="cal-loading"><img src="assets/logo-ycn-green.png" alt="" aria-hidden="true" width="54" height="38"><span>Loading sessions…</span></li>';
-    const showEmpty = () => { list.innerHTML = ""; empty.hidden = false; };
+    list.setAttribute("aria-busy", "true");
+    setAll("Loading date…");
 
-    let items = [];
+    let items;
     try {
       const url = "https://www.googleapis.com/calendar/v3/calendars/" + encodeURIComponent(CALENDAR_ID) +
         "/events?singleEvents=true&orderBy=startTime&maxResults=50&timeMin=" +
@@ -452,21 +453,21 @@
       if (!res.ok) throw new Error("Calendar request failed: " + res.status);
       items = (await res.json()).items || [];
     } catch (err) {
+      // Never say "coming soon" here: classes may well be scheduled.
       console.warn(err);
-      return showEmpty(); // fall back to the "coming soon" message
+      list.removeAttribute("aria-busy");
+      setAll("See Google Calendar");
+      alertBox.replaceChildren("We couldn't load our class dates. ",
+        link("https://calendar.google.com/calendar/embed?src=" + encodeURIComponent(CALENDAR_ID) + "&ctz=America%2FNew_York", "See them on Google Calendar"), ".");
+      alertBox.hidden = false;
+      return;
     }
-    items = items.filter((e) => e.status !== "cancelled" && e.start);
-    if (!items.length) return showEmpty();
+    list.removeAttribute("aria-busy");
+    setAll("Date coming soon");
 
     const tz = "America/New_York";
     const fmt = (opts, d) => new Intl.DateTimeFormat("en-US", { timeZone: tz, ...opts }).format(d);
-    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-
-    const meetLink = (e) => {
-      if (e.hangoutLink) return e.hangoutLink;
-      const video = ((e.conferenceData && e.conferenceData.entryPoints) || []).find((p) => p.entryPointType === "video");
-      return video ? video.uri : "";
-    };
+    const hasMeet = (e) => !!e.hangoutLink || ((e.conferenceData && e.conferenceData.entryPoints) || []).some((p) => p.entryPointType === "video");
     const firstUrl = (text) => {
       const m = /https?:\/\/[^\s"'<>]+/.exec(text || "");
       return m && !/meet\.google\.com/.test(m[0]) ? m[0].replace(/[).,]+$/, "") : "";
@@ -477,116 +478,80 @@
       return hit || (meet && !location ? "Virtual" : "");
     };
 
-    const events = items.map((e) => {
+    const events = items.filter((e) => e.status !== "cancelled" && e.start).map((e) => {
       const allDay = !!e.start.date;
       const start = allDay ? new Date(e.start.date + "T12:00:00") : new Date(e.start.dateTime);
       const end = e.end && !allDay ? new Date(e.end.dateTime) : null;
-      const m = /^\s*([^:]{2,40}):\s*(.+)$/.exec(e.summary || "");
-      const location = e.location || "";
-      const meet = meetLink(e);
-      const chapter = m ? m[1].trim() : findChapter(e.summary || "", location, meet);
+      const summary = (e.summary || "YCN NJ class").trim();
+      const m = /^([^:]{2,40}):\s*(.+)$/.exec(summary);
+      const named = m && Object.keys(CHAPTER_MATCH).find((c) => c.toLowerCase() === m[1].trim().toLowerCase());
+      const location = (e.location || "").trim();
+      const meet = hasMeet(e);
+      const chapter = named || findChapter(summary, location, meet);
       const day = allDay ? e.start.date : fmt({ year: "numeric", month: "2-digit", day: "2-digit" }, start).replace(/(\d+)\/(\d+)\/(\d+)/, "$3-$1-$2");
+      const module = /module\s*(\d+)/i.exec(summary);
       return {
-        chapter,
-        title: m ? m[2].trim() : (e.summary || "YCN NJ session").trim(),
-        start, end, allDay, location, meet,
+        chapter, title: summary, start, end, allDay, location,
+        module: module && MODULES[module[1]] ? module[1] : "",
+        online: meet || chapter === "Virtual",
         details: EVENT_LINKS[chapter + " " + day] || firstUrl(e.description),
       };
     });
-    // Online classes: the Meet link is only emailed to registered families, never shown on the site.
-    const isOnline = (e) => !!e.meet || e.chapter === "Virtual";
-    const registerLink = () => (window.YCN && window.YCN.linkFor ? window.YCN.linkFor("register") : "#chapters");
-    const shortTime = (e) => {
-      if (e.allDay || !e.end) return timeText(e);
+
+    const timeText = (e) => {
+      if (e.allDay) return "All day";
       const f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" });
-      return f.formatRange ? f.formatRange(e.start, e.end) : timeText(e);
+      return e.end && f.formatRange ? f.formatRange(e.start, e.end) : f.format(e.start);
     };
-    const timeText = (e) => e.allDay ? "All day"
-      : fmt({ hour: "numeric", minute: "2-digit" }, e.start) + (e.end ? " – " + fmt({ hour: "numeric", minute: "2-digit" }, e.end) : "");
 
-    // Only each place's next class: once it passes, that place's next module shows up.
-    function render() {
-      const seen = new Set();
-      const shown = events.filter((e) => {
-        const key = e.chapter || e.location || e.title;
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      }).slice(0, CALENDAR_MAX);
-      list.innerHTML = shown.map((e) => {
-        const time = timeText(e);
-        // Online classes link to Google Meet; in-person classes link to the address on Google Maps.
-        const loc = isOnline(e)
-          ? `<a class="cal-loc" href="${esc(registerLink())}">Register to join</a>`
-          : e.location
-            ? `<a class="cal-loc" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.location)}">${esc(e.location)}</a>`
-            : "";
-        const details = e.details ? `<a class="cal-details" href="${esc(e.details)}">Event details →</a>` : "";
-        return `<li class="cal-event">
-          <div class="cal-date" aria-hidden="true">
-            <span class="cal-month">${fmt({ month: "short" }, e.start)}</span>
-            <span class="cal-day">${fmt({ day: "numeric" }, e.start)}</span>
-            <span class="cal-wday">${fmt({ weekday: "short" }, e.start)}</span>
-          </div>
-          <div class="cal-info">
-            ${e.chapter ? `<span class="cal-chapter">${esc(e.chapter)}</span>` : ""}
-            <h3>${esc(e.title)}</h3>
-            <p class="cal-meta"><span class="sr-only">${fmt({ weekday: "long", month: "long", day: "numeric" }, e.start)}, </span>${time}${loc ? " · " + loc : ""}</p>
-            ${details}
-          </div>
-        </li>`;
-      }).join("");
-    }
+    // "Bridgeton Free Public Library, 150 E Commerce St, Bridgeton, NJ 08302, USA" → street address on
+    const address = (location) => {
+      const parts = location.replace(/,\s*(USA|United States)$/, "").split(",").map((p) => p.trim());
+      const street = parts.findIndex((p) => /^\d/.test(p));
+      return street >= 0 ? parts.slice(street).join(", ") : "";
+    };
 
-    empty.hidden = true;
-    render();
-    updateChapterCards();
+    function fill(row, e) {
+      row.classList.add("has-date");
+      const when = row.querySelector(".class-when");
+      when.replaceChildren(
+        el("strong", "class-date", fmt({ month: "short", day: "numeric" }, e.start)),
+        el("span", "class-time", fmt({ weekday: "short" }, e.start) + ", " + timeText(e)));
 
-    /* Chapters with a class on the calendar stay as cards, soonest first, with their
-       next class and any Event details / Register links. The rest go into one
-       "Also coming soon" line. If the calendar can't load, every card stays as is. */
-    function updateChapterCards() {
-      const grid = document.getElementById("chapter-grid");
-      const soonLine = document.getElementById("chapters-soon");
-      const cards = [...grid.querySelectorAll(".chapter[data-card]")];
-      const dated = [], waiting = [];
-      cards.forEach((card) => {
-        const next = events.find((e) => e.chapter === card.dataset.card);
-        if (next) dated.push({ card, next }); else waiting.push(card);
-      });
-      if (!dated.length) return;   // nothing scheduled yet: leave all cards showing "Dates coming soon"
-
-      dated.sort((a, b) => a.next.start - b.next.start).forEach(({ card, next }) => {
-        const line = card.querySelector(".chapter-next");
-        line.textContent = "";
-        line.classList.add("has-date");
-        line.append(
-          Object.assign(document.createElement("span"), { className: "chapter-next-label", textContent: "Next class" }),
-          Object.assign(document.createElement("strong"), { textContent: fmt({ weekday: "short", month: "short", day: "numeric" }, next.start) }),
-          document.createTextNode(" · " + shortTime(next)));
-        const links = card.querySelector(".chapter-links");
-        const add = (href, text) => links.append(Object.assign(document.createElement("a"), { href, textContent: text, className: "chapter-link" }));
-        if (isOnline(next)) add(registerLink(), "Register to join →");
-        if (next.details) add(next.details, "Event details →");
-        grid.append(card);   // re-orders the cards by date
-      });
-
-      waiting.forEach((card) => { card.hidden = true; });
-      if (waiting.length) {
-        const el = (tag, cls, text) => Object.assign(document.createElement(tag), cls ? { className: cls } : {}, text != null ? { textContent: text } : {});
-        const list = el("ul");
-        waiting.forEach((card) => {
-          const li = el("li");
-          li.append(el("strong", null, card.querySelector("h3").firstChild.textContent.trim()),
-                    document.createTextNode(" · " + (card.dataset.venue || "venue in planning")));
-          const towns = card.querySelector(".chapter-towns p");
-          if (towns) li.append(el("span", "chapters-soon-towns", "Serving " + towns.textContent));
-          list.append(li);
-        });
-        soonLine.replaceChildren(el("p", "chapters-soon-label", "Also coming soon"), list);
-        soonLine.hidden = false;
+      const where = row.querySelector(".class-where");
+      if (!e.online && (e.location || row.dataset.venue)) {
+        const map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(e.location || row.dataset.venue + ", New Jersey");
+        const p = el("p", "class-map");
+        p.append(link(map, address(e.location) || (row.dataset.extra && e.location) || "Find it on Google Maps"));
+        where.append(p);
       }
+      const topic = el("p", "class-topic");
+      if (e.module) topic.append(link("#module-" + e.module, "Module " + e.module + ": " + MODULES[e.module]));
+      else if (!row.dataset.extra) topic.textContent = e.title;
+      if (topic.childNodes.length) where.append(topic);
+
+      const act = row.querySelector(".class-act");
+      if (e.online) act.append(link(window.YCN.linkFor("register"), "Register to join", "btn btn-pine btn-small"));
+      if (e.details) act.append(link(e.details, "Event details", "text-link"));
     }
+
+    const dated = [], used = new Set();
+    events.forEach((e) => {
+      const key = e.chapter || e.location || e.title;
+      if (used.has(key)) return;
+      used.add(key);
+      let row = rows.find((r) => r.dataset.card === e.chapter);
+      if (!row) {   // a class somewhere new, before it has a row in the HTML
+        row = el("li", "class-row");
+        row.dataset.extra = "1";
+        const where = el("div", "class-where");
+        where.append(el("h3", null, e.title));
+        row.append(el("p", "class-when"), where, el("div", "class-act"));
+      }
+      fill(row, e);
+      dated.push(row);
+    });
+    list.prepend(...dated);   // soonest first; places without a date stay below
   })();
 </script>
 </body>
